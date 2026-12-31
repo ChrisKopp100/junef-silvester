@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junef Silvester-Quiz 2026/27</title>
+  <style>
+    :root {
+      --bg: #060608;
+      --bg-2: #0d0c09;
+      --panel: #12100b;
+      --panel-2: #19160f;
+      --ivory: #fbf7ee;
+      --muted: #b8aa8c;
+      --gold: #d4af37;
+      --gold-bright: #f7dc79;
+      --gold-deep: #9c741a;
+      --gold-line: rgba(212, 175, 55, 0.48);
+      --line: rgba(212, 175, 55, 0.22);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.22);
+      --blue-border: rgba(96, 165, 250, 0.72);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.22);
+      --red-border: rgba(248, 113, 113, 0.72);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: rgba(74, 222, 128, 0.62);
+      --warn-bg: rgba(212, 175, 55, 0.16);
+      --warn-border: rgba(247, 220, 121, 0.7);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* =========================================================
+       GEMEINSAME BUTTONS & STATUS-PILLS (SCHWARZ-GOLD)
+    ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-line);
+      background: #17140d;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #241f14;
+      border-color: var(--gold-bright);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-lg {
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d87a 0%, #d4af37 54%, #a67c1e 100%);
+      color: #090805;
+      border-color: #ffecaa;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fae498 0%, #e4be46 54%, #be9228 100%);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: var(--blue-border);
+      color: #eff6ff;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .btn-red, .btn-danger {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      border-color: var(--red-border);
+      color: #fef2f2;
+    }
+
+    .btn-red:hover:not(:disabled), .btn-danger:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #dcfce7;
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      background: rgba(34, 197, 94, 0.28);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold-line);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .status-pill.muted {
+      border-color: rgba(212, 175, 55, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+
+    .status-pill.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: #86efac;
+    }
+
+    .status-pill.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--gold-bright);
+    }
+
+    .status-pill.err {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: #fecaca;
+    }
+
+    /* =========================================================
+       VIEW 0: LAUNCHER (STARTSEITE)
+    ========================================================= */
+    #view-launcher {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(166, 124, 30, 0.12), transparent 50%),
+        var(--bg);
+    }
+
+    .launcher-card {
+      width: min(860px, 100%);
+      background: linear-gradient(180deg, #14120c 0%, #0b0a07 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 60px rgba(212, 175, 55, 0.12);
+    }
+
+    .launcher-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .launcher-title {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #f7df8a;
+    }
+
+    .launcher-sub {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .launcher-roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .role-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 22px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-line);
+      background: #14110b;
+      color: var(--ivory);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      background: #1d180e;
+    }
+
+    .role-card.primary {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.18) 0%, #120f09 100%);
+    }
+
+    .role-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .role-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .role-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .launcher-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* =========================================================
+       VIEW 1: BEAMER-ANSICHT (REINES SCHWARZ-GOLD)
+    ========================================================= */
+    #view-beamer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 56%),
+        radial-gradient(circle at 50% 100%, rgba(156, 116, 26, 0.14), transparent 52%),
+        #050507;
+      transition: background 0.35s ease;
+    }
+
+    #view-beamer.team-blue-active {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.32), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 55%),
+        #05060a;
+    }
+
+    #view-beamer.team-red-active {
+      background:
+        radial-gradient(circle at 82% 15%, rgba(220, 38, 38, 0.32), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 55%),
+        #090506;
+    }
+
+    .b-screen {
+      position: absolute;
+      inset: 0;
+      height: 100vh;
+      height: 100dvh;
+      display: none;
+      flex-direction: column;
+      padding: clamp(12px, 2vh, 28px) clamp(16px, 2.8vw, 48px);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .b-screen.active {
+      display: flex;
+    }
+
+    /* Screen 1: Minimalistischer Schwarz-Gold-Startbildschirm (kein Glitch) */
+    .b-welcome {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vh, 36px);
+    }
+
+    .b-welcome-frame {
+      width: min(1180px, 100%);
+      padding: clamp(32px, 6vh, 78px) clamp(24px, 4vw, 68px);
+      border-radius: 26px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(20, 17, 10, 0.94) 0%, rgba(8, 7, 5, 0.98) 100%);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(247, 220, 121, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 2.8vh, 32px);
+    }
+
+    .b-cross-line {
+      width: min(260px, 55%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
+    .b-motto {
+      font-size: clamp(13px, min(1.5vw, 2.2vh), 22px);
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .b-brand {
+      font-size: clamp(28px, min(5vw, 7.6vh), 76px);
+      font-weight: 900;
+      line-height: 1.12;
+      color: #f7df8a;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 34px rgba(212, 175, 55, 0.24);
+      overflow-wrap: break-word;
+    }
+
+    .b-year-rule {
+      font-size: clamp(14px, min(1.7vw, 2.5vh), 26px);
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      padding: 10px 26px;
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    /* Screen 1b: Interaktives Tutorial (glitchfrei + komplette Übungsrunden) */
+    .b-tut-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.3vh, 16px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .b-tut-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(7px, 1vh, 11px) clamp(12px, 1.8vw, 20px);
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-line);
+      background: rgba(14, 12, 8, 0.94);
+    }
+
+    .b-tut-badge {
+      font-size: clamp(11px, min(1.05vw, 1.8vh), 15px);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .b-tut-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .b-tut-dot {
+      width: clamp(18px, 2.2vw, 30px);
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      transition: background-color 0.2s ease, width 0.2s ease;
+    }
+
+    .b-tut-dot.active {
+      width: clamp(28px, 3.6vw, 48px);
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+    }
+
+    .b-tut-dot.done {
+      background: rgba(212, 175, 55, 0.55);
+    }
+
+    .b-tut-step-lbl {
+      font-size: clamp(11px, min(1.05vw, 1.8vh), 15px);
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .b-tut-stage {
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .b-tut-info-card {
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(16px, 2.6vw, 44px);
+      align-items: center;
+      padding: clamp(16px, 2.6vh, 40px) clamp(18px, 2.8vw, 44px);
+      border-radius: 22px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(22, 18, 10, 0.95), rgba(8, 7, 4, 0.98));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 55px rgba(212, 175, 55, 0.14);
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .b-tut-info-card {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(140px, 38%) minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .b-tut-visual {
+      width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 10;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-line);
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14), rgba(9, 8, 6, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 1.2vh, 14px);
+      overflow: hidden;
+    }
+
+    .b-tut-visual svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .b-tut-copy {
+      min-width: 0;
+      min-height: 0;
+      max-height: 100%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.5vh, 20px);
+      padding-right: 4px;
+    }
+
+    .b-tut-kicker {
+      font-size: clamp(11px, min(1.05vw, 1.8vh), 15px);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .b-tut-title {
+      font-size: clamp(20px, min(2.9vw, 4.4vh), 44px);
+      font-weight: 900;
+      line-height: 1.16;
+      color: #f7df8a;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: auto;
+    }
+
+    .b-tut-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vh, 14px);
+    }
+
+    .b-tut-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(10px, 1.2vw, 14px);
+      font-size: clamp(13px, min(1.5vw, 2.35vh), 22px);
+      line-height: 1.36;
+      color: var(--ivory);
+      padding: clamp(8px, 1.2vh, 13px) clamp(11px, 1.4vw, 16px);
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(255, 255, 255, 0.03);
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .b-tut-pt-num {
+      width: clamp(24px, 2.4vw, 32px);
+      height: clamp(24px, 2.4vw, 32px);
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090805;
+      font-size: clamp(12px, 1.3vw, 16px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .b-tut-demo-wrap {
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(7px, 1.1vh, 14px);
+      overflow: hidden;
+    }
+
+    .b-tut-demo-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .b-tut-demo-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+      font-size: clamp(10px, min(0.95vw, 1.5vh), 13px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .b-tut-demo-note {
+      font-size: clamp(11px, min(1.05vw, 1.65vh), 15px);
+      color: var(--muted);
+      font-weight: 600;
+      overflow-wrap: break-word;
+    }
+
+    .b-tut-scoreboard {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(8px, 1.5vw, 20px);
+    }
+
+    .b-tut-scoreboard .b-team-card {
+      padding: clamp(7px, 1vh, 13px) clamp(12px, 1.6vw, 22px);
+    }
+
+    .b-tut-scoreboard .b-team-name {
+      font-size: clamp(14px, min(1.5vw, 2.3vh), 24px);
+    }
+
+    .b-tut-scoreboard .b-team-score {
+      font-size: clamp(22px, min(2.6vw, 3.8vh), 40px);
+    }
+
+    .b-tut-scoreboard .b-pot-box {
+      min-width: clamp(120px, 13vw, 190px);
+      padding: clamp(6px, 0.9vh, 11px) clamp(12px, 1.6vw, 24px);
+    }
+
+    .b-tut-scoreboard .b-pot-val {
+      font-size: clamp(22px, min(2.6vw, 3.8vh), 42px);
+    }
+
+    .b-tut-demo-wrap .b-question-box {
+      flex-shrink: 0;
+      padding: clamp(9px, 1.3vh, 16px) clamp(14px, 2vw, 28px);
+    }
+
+    .b-tut-demo-wrap .b-q-text {
+      font-size: clamp(16px, min(2vw, 3vh), 30px);
+    }
+
+    .b-tut-demo-wrap .b-timer-row {
+      flex-shrink: 0;
+      min-height: 24px;
+    }
+
+    .b-tut-demo-wrap .b-timer-num {
+      font-size: clamp(15px, min(1.6vw, 2.4vh), 24px);
+    }
+
+    .b-tut-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(6px, 1vh, 12px);
+    }
+
+    .b-tut-board .b-slot {
+      min-height: 44px;
+      max-height: 84px;
+    }
+
+    .b-tut-board .b-ans-text,
+    .b-tut-board .b-ans-pts {
+      font-size: clamp(16px, min(2vw, 3vh), 30px);
+    }
+
+    .b-tut-demo-wrap .b-bottom-bar {
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .b-tut-demo-wrap .b-strike-box {
+      width: clamp(34px, min(3.4vw, 5vh), 50px);
+      height: clamp(34px, min(3.4vw, 5vh), 50px);
+      font-size: clamp(18px, min(2vw, 3vh), 28px);
+    }
+
+    /* Screen 2: Aktives Spielfeld (Schwarz-Gold) */
+    .b-game-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1380px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.6vh, 20px);
+      min-height: 0;
+    }
+
+    .b-scoreboard {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(10px, 2vw, 28px);
+    }
+
+    .b-team-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: clamp(10px, 1.5vh, 18px) clamp(16px, 2.2vw, 30px);
+      border-radius: 16px;
+      border: 2px solid var(--gold-line);
+      background: rgba(14, 12, 8, 0.92);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .b-team-card.blue.active {
+      border-color: #60a5fa;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.42), rgba(10, 12, 20, 0.95));
+      box-shadow: 0 0 34px rgba(59, 130, 246, 0.35);
+    }
+
+    .b-team-card.red.active {
+      border-color: #f87171;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.42), rgba(20, 10, 10, 0.95));
+      box-shadow: 0 0 34px rgba(239, 68, 68, 0.35);
+    }
+
+    .b-team-name {
+      font-size: clamp(16px, min(1.9vw, 2.8vh), 30px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .b-team-card.blue .b-team-name { color: #93c5fd; }
+    .b-team-card.red .b-team-name { color: #fca5a5; }
+
+    .b-team-score {
+      font-size: clamp(28px, min(3.4vw, 5vh), 54px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--ivory);
+    }
+
+    .b-pot-box {
+      min-width: clamp(140px, 15vw, 230px);
+      padding: clamp(8px, 1.3vh, 15px) clamp(16px, 2vw, 30px);
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #211b0c 0%, #100d07 100%);
+      text-align: center;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .b-pot-label {
+      font-size: clamp(10px, min(0.95vw, 1.5vh), 13px);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .b-pot-val {
+      font-size: clamp(28px, min(3.4vw, 5vh), 54px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+
+    .b-question-box {
+      flex-shrink: 0;
+      padding: clamp(12px, 1.9vh, 24px) clamp(18px, 2.6vw, 36px);
+      border-radius: 18px;
+      border: 2px solid var(--gold-line);
+      background: linear-gradient(180deg, rgba(20, 17, 10, 0.95), rgba(10, 9, 6, 0.98));
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .b-q-meta {
+      font-size: clamp(11px, min(1vw, 1.6vh), 14px);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .b-q-text {
+      font-size: clamp(18px, min(2.45vw, 3.6vh), 36px);
+      font-weight: 900;
+      line-height: 1.24;
+      color: var(--ivory);
+      overflow-wrap: break-word;
+    }
+
+    .b-q-text.just-shown {
+      animation: qFadeIn 0.42s ease-out;
+    }
+
+    @keyframes qFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .b-timer-row {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 28px;
+    }
+
+    .b-timer-track {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      overflow: hidden;
+    }
+
+    .b-timer-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transition: width 0.08s linear;
+    }
+
+    .b-timer-fill.blue { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .b-timer-fill.red { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .b-timer-fill.urgent { background: linear-gradient(90deg, #ef4444, #fbbf24); }
+
+    .b-timer-num {
+      min-width: 72px;
+      text-align: right;
+      font-size: clamp(16px, min(1.8vw, 2.6vh), 28px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+    }
+
+    /* 3D Karteikarten-Antwortboard (kein Doppel-Flip!) */
+    .b-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 1.3vh, 16px);
+    }
+
+    .b-slot {
+      flex: 1;
+      min-height: 54px;
+      max-height: 106px;
+      perspective: 1400px;
+    }
+
+    .b-slot-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .b-slot.revealed .b-slot-inner {
+      transform: rotateX(180deg);
+    }
+
+    .b-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(14px, 2vw, 28px);
+      overflow: hidden;
+    }
+
+    .b-face-front {
+      transform: rotateX(0deg) translateZ(1px);
+      border: 2px solid var(--gold-line);
+      background: linear-gradient(180deg, #17140d 0%, #0d0b07 100%);
+      box-shadow: inset 0 1px 0 rgba(247, 220, 121, 0.16);
+    }
+
+    .b-face-back {
+      transform: rotateX(180deg) translateZ(1px);
+      border: 2px solid var(--gold-bright);
+      background: linear-gradient(90deg, #271f0c 0%, #17130a 72%, #2b210b 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 55, 0.16);
+    }
+
+    .b-slot.just-flipped .b-face-back {
+      box-shadow: 0 0 38px rgba(247, 220, 121, 0.55), inset 0 0 28px rgba(247, 220, 121, 0.3);
+    }
+
+    .b-slot.auto-revealed .b-face-back {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: linear-gradient(90deg, #181611 0%, #100f0c 100%);
+      opacity: 0.82;
+    }
+
+    .b-slot-num-badge {
+      width: clamp(34px, min(3.4vw, 5vh), 52px);
+      height: clamp(34px, min(3.4vw, 5vh), 52px);
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+      font-size: clamp(16px, min(1.8vw, 2.8vh), 28px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .b-hidden-dots {
+      flex: 1;
+      height: 2px;
+      margin: 0 18px;
+      border-bottom: 2px dashed rgba(212, 175, 55, 0.24);
+    }
+
+    .b-hidden-qmark {
+      font-size: clamp(14px, min(1.4vw, 2.2vh), 22px);
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      color: rgba(212, 175, 55, 0.55);
+    }
+
+    .b-ans-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.6vw, 22px);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .b-ans-rank {
+      width: clamp(34px, min(3.4vw, 5vh), 52px);
+      height: clamp(34px, min(3.4vw, 5vh), 52px);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090805;
+      font-size: clamp(16px, min(1.8vw, 2.8vh), 28px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .b-ans-text {
+      font-size: clamp(18px, min(2.3vw, 3.5vh), 36px);
+      font-weight: 800;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .b-ans-right {
+      display: flex;
+      align-items: center;
+      padding-left: 16px;
+      flex-shrink: 0;
+    }
+
+    .b-ans-pts {
+      font-size: clamp(20px, min(2.5vw, 3.8vh), 40px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+    }
+
+    .b-bottom-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .b-strikes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b-strike-box {
+      width: clamp(40px, min(4vw, 5.8vh), 60px);
+      height: clamp(40px, min(4vw, 5.8vh), 60px);
+      border-radius: 12px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      background: rgba(18, 16, 11, 0.9);
+      color: rgba(255, 255, 255, 0.14);
+      font-size: clamp(22px, min(2.4vw, 3.6vh), 34px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .b-strike-box.hit {
+      border-color: #f87171;
+      background: rgba(185, 28, 28, 0.42);
+      color: #ff6b6b;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.45);
+    }
+
+    .b-status-tag {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-line);
+      background: rgba(16, 14, 9, 0.92);
+      font-size: clamp(13px, min(1.3vw, 2vh), 20px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .b-status-tag.blue {
+      border-color: var(--blue-border);
+      background: var(--blue-bg);
+      color: #bfdbfe;
+    }
+
+    .b-status-tag.red {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: #fecaca;
+    }
+
+    /* Screen 3: Siegerehrung (Schwarz-Gold, kein Glitch) */
+    .b-finale {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-finale-card {
+      width: min(1040px, 100%);
+      padding: clamp(28px, 5vh, 66px) clamp(24px, 4vw, 60px);
+      border-radius: 26px;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(24, 19, 10, 0.96), rgba(8, 7, 4, 0.98));
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.88), 0 0 70px rgba(212, 175, 55, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(18px, 3vh, 36px);
+    }
+
+    .b-finale-kicker {
+      font-size: clamp(12px, min(1.25vw, 2vh), 18px);
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .b-finale-winner {
+      font-size: clamp(32px, min(5.4vw, 8vh), 82px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #f7df8a;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+    }
+
+    .b-finale-scores {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2.4vw, 32px);
+    }
+
+    .b-finale-team {
+      padding: clamp(18px, 3vh, 34px);
+      border-radius: 18px;
+      border: 2px solid var(--gold-line);
+      background: rgba(12, 10, 7, 0.9);
+    }
+
+    .b-finale-team.blue { border-color: var(--blue-border); }
+    .b-finale-team.red { border-color: var(--red-border); }
+
+    .b-finale-team-lbl {
+      font-size: clamp(15px, min(1.6vw, 2.4vh), 24px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .b-finale-team.blue .b-finale-team-lbl { color: #93c5fd; }
+    .b-finale-team.red .b-finale-team-lbl { color: #fca5a5; }
+
+    .b-finale-team-pts {
+      font-size: clamp(38px, min(5.5vw, 8.2vh), 86px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--ivory);
+    }
+
+    /* Overlays auf Beamer */
+    #bStrikeOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 3vw, 44px);
+      background: rgba(8, 2, 2, 0.56);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    #bStrikeOverlay.show {
+      opacity: 1;
+    }
+
+    .b-big-x {
+      width: clamp(110px, 16vw, 210px);
+      height: clamp(110px, 16vw, 210px);
+      border-radius: 26px;
+      border: 6px solid #fca5a5;
+      background: linear-gradient(135deg, #dc2626, #7f1d1d);
+      color: #ffffff;
+      font-size: clamp(72px, 10vw, 140px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(220, 38, 38, 0.7);
+      animation: xPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes xPop {
+      from { transform: scale(0.55); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    #bBannerOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    #bBannerOverlay.show {
+      opacity: 1;
+    }
+
+    .b-banner-pill {
+      padding: clamp(20px, 3.2vh, 38px) clamp(32px, 5vw, 72px);
+      border-radius: 24px;
+      border: 3px solid var(--gold-bright);
+      background: rgba(12, 10, 6, 0.96);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 60px rgba(212, 175, 55, 0.35);
+      text-align: center;
+    }
+
+    .b-banner-pill.blue {
+      border-color: #60a5fa;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 60px rgba(37, 99, 235, 0.5);
+    }
+
+    .b-banner-pill.red {
+      border-color: #f87171;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 60px rgba(220, 38, 38, 0.5);
+    }
+
+    .b-banner-main {
+      font-size: clamp(32px, min(5vw, 7.5vh), 76px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    .b-banner-sub {
+      margin-top: 6px;
+      font-size: clamp(20px, min(2.6vw, 4vh), 38px);
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* =========================================================
+       VIEW 2: REGIE-PULT (GROSSE RECHTE SPALTE OHNE ÜBERLAPPUNG)
+    ========================================================= */
+    #view-regie {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 48%),
+        var(--bg);
+    }
+
+    .r-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: #0d0c09;
+      border-bottom: 1.5px solid var(--gold-line);
+    }
+
+    .r-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .r-brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+
+    .r-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 210px minmax(340px, 1fr) minmax(420px, 470px);
+      gap: 14px;
+      padding: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .r-main {
+        grid-template-columns: 195px minmax(280px, 1fr) minmax(370px, 420px);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .r-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .r-panel {
+      background: linear-gradient(180deg, #13110c 0%, #0d0c08 100%);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .r-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .r-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .r-q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      background: #17140e;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .r-q-item:hover {
+      border-color: var(--gold);
+      background: #211c12;
+    }
+
+    .r-q-item.active {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .r-q-item.done {
+      opacity: 0.68;
+      border-color: rgba(34, 197, 94, 0.38);
+    }
+
+    .r-q-num {
+      font-weight: 900;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .r-q-short {
+      line-height: 1.3;
+      color: #e9e2d0;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .r-scene-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .r-scene-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .r-scene-btn.active {
+      background: linear-gradient(135deg, #f5d87a 0%, #d4af37 54%, #a67c1e 100%);
+      color: #090805;
+      border-color: #ffecaa;
+    }
+
+    .r-q-active-card {
+      background: #17140d;
+      border: 1.5px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .r-active-q-text {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ivory);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .r-active-q-text.concealed {
+      color: #8f8774;
+      opacity: 0.62;
+    }
+
+    .r-lock-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .r-ans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .r-ans-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-line);
+      background: #17140d;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .r-ans-btn:hover:not(:disabled) {
+      background: #241e11;
+      border-color: var(--gold-bright);
+    }
+
+    .r-ans-btn.revealed {
+      border-color: var(--ok-border);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .r-ans-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .r-ans-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .r-ans-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .r-ans-lbl {
+      overflow-wrap: break-word;
+    }
+
+    .r-ans-pts {
+      color: var(--gold-bright);
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .r-runnerup {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .r-runnerup strong {
+      color: var(--gold-bright);
+    }
+
+    .r-shortcut-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .r-box {
+      background: #17140d;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .r-box.highlight-gold {
+      border-color: var(--gold-line);
+    }
+
+    .r-box.highlight-warn {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .r-timer-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .r-timer-big {
+      font-size: 30px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .r-strike-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .r-strike-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(212, 175, 55, 0.3);
+      background: #100e09;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .r-strike-pill.hit {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: #ff6b6b;
+    }
+
+    .r-score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .r-team-box {
+      padding: 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: #16130c;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .r-team-box.blue.active {
+      border-color: #60a5fa;
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    .r-team-box.red.active {
+      border-color: #f87171;
+      background: rgba(220, 38, 38, 0.16);
+    }
+
+    .r-team-pts {
+      font-size: 32px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--ivory);
+    }
+
+    /* =========================================================
+       MODALE & TOAST
+    ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #13110c;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-line);
+      background: #0b0a07;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus, .field textarea:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .test-log {
+      background: #0b0a07;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .test-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 8px;
+      border-radius: 7px;
+    }
+
+    .test-row.pass {
+      background: rgba(34, 197, 94, 0.12);
+      color: #86efac;
+    }
+
+    .test-row.fail {
+      background: rgba(220, 38, 38, 0.16);
+      color: #fecaca;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      max-width: min(480px, calc(100vw - 28px));
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: #17140d;
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       VIEW 0: LAUNCHER (STARTSEITE)
+  ========================================================= -->
+  <section id="view-launcher">
+    <div class="launcher-card">
+      <div class="launcher-kicker">Junef · Jugend Hennef · Silvester 2026 / 2027</div>
+      <h1 class="launcher-title">Wir haben fast 50 Jugendliche gefragt ...</h1>
+      <p class="launcher-sub">
+        Wähle die Ansicht für dieses Gerät. Regie-Pult und Beamer-Ansicht synchronisieren sich live über Supabase (und lokal im selben Browser sofort per BroadcastChannel).
+      </p>
+
+      <div class="launcher-roles">
+        <button id="openRegieBtn" type="button" class="role-card primary">
+          <div class="role-kicker">Moderation</div>
+          <div class="role-title">Regie-Pult öffnen</div>
+          <div class="role-desc">Fragen steuern, Tutorial moderieren, Antworten aufdecken, Buzzer und Punkte live verwalten.</div>
+        </button>
+
+        <button id="openBeamerBtn" type="button" class="role-card">
+          <div class="role-kicker">Projektion</div>
+          <div class="role-title">Beamer-Ansicht öffnen</div>
+          <div class="role-desc">Saubere 16:9-Vollbild-Anzeige in Schwarz und Gold für Beamer oder SongBeamer (Doppelklick für Vollbild).</div>
+        </button>
+      </div>
+
+      <div class="launcher-footer">
+        <span id="launcherSyncBadge" class="status-pill muted">Lokal (Supabase optional)</span>
+        <div class="row-wrap">
+          <button id="launcherDbBtn" type="button" class="btn btn-sm">Supabase &amp; Test</button>
+          <button id="launcherLinkBtn" type="button" class="btn btn-sm btn-gold">Beamer-Link kopieren</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 1: BEAMER-ANSICHT
+  ========================================================= -->
+  <section id="view-beamer" class="hidden">
+    <!-- Screen 1: Minimalistischer Startbildschirm (ohne Bibelvers, ohne Team-Hinweis) -->
+    <div id="bScreenWelcome" class="b-screen active">
+      <div class="b-welcome">
+        <div class="b-welcome-frame">
+          <div class="b-cross-line"></div>
+          <div class="b-motto">Junef · Jugend Hennef</div>
+          <h1 class="b-brand">Wir haben fast 50 Jugendliche gefragt ...</h1>
+          <div class="b-year-rule">Silvester 2026 / 2027</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1b: Interaktives Tutorial (reine Beamer-Ausgabe, Steuerung über Regie) -->
+    <div id="bScreenTutorial" class="b-screen">
+      <div class="b-tut-wrap">
+        <div class="b-tut-topbar">
+          <div class="b-tut-badge">Spielregeln &amp; Tutorial</div>
+          <div id="bTutDots" class="b-tut-dots"></div>
+          <div id="bTutStepLbl" class="b-tut-step-lbl">Schritt 1 / 6</div>
+        </div>
+
+        <div id="bTutStage" class="b-tut-stage"></div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Aktives Spielfeld -->
+    <div id="bScreenGame" class="b-screen">
+      <div class="b-game-wrap">
+        <div class="b-scoreboard">
+          <div id="bTeamBlueCard" class="b-team-card blue">
+            <span class="b-team-name">Team Blau</span>
+            <span id="bScoreBlue" class="b-team-score">0</span>
+          </div>
+
+          <div class="b-pot-box">
+            <div id="bPotLabel" class="b-pot-label">Runden-Pot</div>
+            <div id="bPotVal" class="b-pot-val">0</div>
+          </div>
+
+          <div id="bTeamRedCard" class="b-team-card red">
+            <span id="bScoreRed" class="b-team-score">0</span>
+            <span class="b-team-name">Team Rot</span>
+          </div>
+        </div>
+
+        <div class="b-question-box">
+          <div id="bQuestionMeta" class="b-q-meta">Frage 1 / 21</div>
+          <div id="bQuestionText" class="b-q-text">Wir haben fast 50 Jugendliche gefragt ...</div>
+        </div>
+
+        <div id="bTimerRow" class="b-timer-row">
+          <div class="b-timer-track">
+            <div id="bTimerFill" class="b-timer-fill"></div>
+          </div>
+          <div id="bTimerNum" class="b-timer-num"></div>
+        </div>
+
+        <div id="bBoard" class="b-board"></div>
+
+        <div class="b-bottom-bar">
+          <div class="b-strikes">
+            <div id="bStrike1" class="b-strike-box">X</div>
+            <div id="bStrike2" class="b-strike-box">X</div>
+            <div id="bStrike3" class="b-strike-box">X</div>
+          </div>
+          <div id="bStatusTag" class="b-status-tag">Bereit</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Siegerehrung -->
+    <div id="bScreenFinale" class="b-screen">
+      <div class="b-finale">
+        <div class="b-finale-card">
+          <div class="b-finale-kicker">Junef Silvester-Quiz 2026 / 2027 · Endergebnis</div>
+          <div id="bFinaleWinner" class="b-finale-winner">Unentschieden!</div>
+          <div class="b-finale-scores">
+            <div class="b-finale-team blue">
+              <div class="b-finale-team-lbl">Team Blau</div>
+              <div id="bFinaleBluePts" class="b-finale-team-pts">0</div>
+            </div>
+            <div class="b-finale-team red">
+              <div class="b-finale-team-lbl">Team Rot</div>
+              <div id="bFinaleRedPts" class="b-finale-team-pts">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlays -->
+    <div id="bStrikeOverlay"></div>
+    <div id="bBannerOverlay">
+      <div id="bBannerPill" class="b-banner-pill">
+        <div id="bBannerMain" class="b-banner-main">Team Blau</div>
+        <div id="bBannerSub" class="b-banner-sub hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: REGIE-PULT (MODERATOR / LAPTOP)
+  ========================================================= -->
+  <section id="view-regie" class="hidden">
+    <header class="r-header">
+      <div class="r-brand">
+        <span class="r-brand-title">Junef Silvester-Quiz · Regie</span>
+        <span id="rSyncBadge" class="status-pill muted">Lokal</span>
+      </div>
+      <div class="row-wrap">
+        <button id="rMuteBtn" type="button" class="btn btn-sm">Ton: An</button>
+        <button id="rConfettiBtn" type="button" class="btn btn-sm">Konfetti</button>
+        <button id="rOpenBeamerWindowBtn" type="button" class="btn btn-sm">Beamer-Tab</button>
+        <button id="rLinkBtn" type="button" class="btn btn-sm">Beamer-Link</button>
+        <button id="rDbBtn" type="button" class="btn btn-sm btn-gold">Supabase &amp; Test</button>
+        <button id="rResetGameBtn" type="button" class="btn btn-sm btn-danger">Reset</button>
+      </div>
+    </header>
+
+    <main class="r-main">
+      <!-- Linke Spalte: Alle 21 Fragen -->
+      <aside class="r-panel">
+        <div class="row" style="justify-content:space-between;">
+          <span class="r-panel-title">21 Fragen</span>
+          <span id="rDoneCount" style="font-size:11px;color:var(--muted);">0 / 21</span>
+        </div>
+        <div id="rQuestionList" class="r-q-list"></div>
+      </aside>
+
+      <!-- Mittlere Spalte: Szenen, Tutorial & Aktive Antworten -->
+      <section class="r-panel">
+        <div class="r-panel-title">Beamer-Szene</div>
+        <div class="r-scene-bar">
+          <button id="rSceneWelcomeBtn" type="button" class="btn r-scene-btn">Startbild</button>
+          <button id="rSceneTutorialBtn" type="button" class="btn r-scene-btn">Tutorial</button>
+          <button id="rSceneGameBtn" type="button" class="btn r-scene-btn">Spielfeld</button>
+          <button id="rSceneFinaleBtn" type="button" class="btn r-scene-btn">Siegerehrung</button>
+        </div>
+
+        <!-- Tutorial-Steuerung (nur sichtbar wenn Szene = Tutorial) -->
+        <div id="rTutorialPanel" class="r-q-active-card hidden">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;">
+            <span id="rTutStepBadge" class="status-pill ok">Tutorial · Schritt 1 / 6</span>
+            <div class="row">
+              <button id="rTutPrevBtn" type="button" class="btn btn-sm">Zurück</button>
+              <button id="rTutNextBtn" type="button" class="btn btn-sm btn-gold">Weiter</button>
+            </div>
+          </div>
+          <div id="rTutTitle" style="font-size:17px;font-weight:800;color:var(--gold-bright);line-height:1.3;"></div>
+          <div id="rTutModHint" style="font-size:12.5px;color:var(--muted);line-height:1.45;"></div>
+
+          <div id="rTutDemoAnswersWrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;">
+              <span class="r-panel-title">Komplette Übungsrunde (nutzt rechten Buzzer &amp; Timer)</span>
+              <button id="rTutToggleQuestionBtn" type="button" class="btn btn-sm">Beispielfrage verdecken (F)</button>
+            </div>
+            <div id="rTutLockBanner" class="r-lock-banner">
+              Übungsrunde gesperrt: Drücke rechts Buzzer Blau / Rot (10s) oder wähle ein Team aus, um genau wie im echten Spiel zu starten.
+            </div>
+            <div id="rTutDemoAnswers" class="r-ans-list"></div>
+            <div class="grid-2">
+              <button id="rTutDemoRevealAllBtn" type="button" class="btn btn-sm">Restliche Antworten zeigen</button>
+              <button id="rTutDemoResetRoundBtn" type="button" class="btn btn-sm">Diese Übungsrunde neu starten</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="padding-top:6px;border-top:1px solid var(--line);">
+            <button id="rTutResetBtn" type="button" class="btn btn-sm">Tutorial komplett neu</button>
+            <button id="rTutFinishBtn" type="button" class="btn btn-gold btn-sm">Jetzt zum echten Quiz</button>
+          </div>
+        </div>
+
+        <!-- Normales Spielfeld in der Mitte -->
+        <div id="rGameMiddleWrap" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="r-q-active-card">
+            <div class="row" style="justify-content:space-between;flex-wrap:wrap;">
+              <div class="row">
+                <span id="rActiveQNum" class="status-pill">Frage 1 / 21</span>
+                <span id="rQVisBadge" class="status-pill warn">Verdeckt auf Beamer</span>
+              </div>
+              <div class="row">
+                <button id="rPrevQBtn" type="button" class="btn btn-sm">Zurück</button>
+                <button id="rNextQBtn" type="button" class="btn btn-sm">Weiter</button>
+              </div>
+            </div>
+
+            <div id="rActiveQText" class="r-active-q-text concealed" title="Klicken zum Ein- oder Ausblenden auf dem Beamer"></div>
+
+            <button id="rToggleQuestionBtn" type="button" class="btn btn-gold btn-lg">
+              Frage jetzt für alle auf Beamer anzeigen (F)
+            </button>
+          </div>
+
+          <div id="rLockBanner" class="r-lock-banner">
+            Antworten sind gesperrt: Starte rechts erst einen Buzzer-Timer oder klicke auf „Regie: Team Blau / Rot ist dran“.
+          </div>
+
+          <div class="row" style="justify-content:space-between;">
+            <span class="r-panel-title">Top-Antworten (Klick oder Taste 1-5)</span>
+            <button id="rRevealAllBtn" type="button" class="btn btn-sm">Rest auflösen</button>
+          </div>
+
+          <div id="rAnswerList" class="r-ans-list"></div>
+
+          <div id="rRunnerUpBox" class="r-runnerup"></div>
+
+          <div class="r-shortcut-hint">
+            Tastenkürzel: <strong>F</strong> Frage zeigen · <strong>1-5</strong> Antwort · <strong>X</strong> Fehler +1 · <strong>J</strong> Beantwortet · <strong>N</strong> Wechsel · <strong>Leertaste</strong> Timer stoppen
+          </div>
+        </div>
+      </section>
+
+      <!-- Rechte Spalte: Buzzer, Regie-Freigabe, Fehler, Abstauben, Pot & Teams -->
+      <aside class="r-panel">
+        <div class="row" style="justify-content:space-between;">
+          <span id="rControlPanelTitle" class="r-panel-title">Buzzer &amp; Team-Steuerung</span>
+          <span id="rControlModeBadge" class="status-pill hidden">Übungsrunde</span>
+        </div>
+
+        <!-- Timer & Buzzer -->
+        <div class="r-box highlight-gold">
+          <div class="r-timer-readout">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);font-weight:700;">Status / Aktives Team</div>
+              <div id="rActiveTeamLabel" style="font-size:15px;font-weight:900;color:var(--gold-bright);margin-top:2px;">Kein Team aktiv</div>
+            </div>
+            <div id="rTimerBig" class="r-timer-big">10.0s</div>
+          </div>
+
+          <div class="grid-2">
+            <button id="rBuzzBlue10Btn" type="button" class="btn btn-blue btn-lg">Buzzer Blau (10s)</button>
+            <button id="rBuzzRed10Btn" type="button" class="btn btn-red btn-lg">Buzzer Rot (10s)</button>
+          </div>
+
+          <div class="grid-2">
+            <button id="rBuzzBlue5Btn" type="button" class="btn btn-sm" style="border-color:var(--blue-border);color:#bfdbfe;">Blau kurz (5s)</button>
+            <button id="rBuzzRed5Btn" type="button" class="btn btn-sm" style="border-color:var(--red-border);color:#fecaca;">Rot kurz (5s)</button>
+          </div>
+
+          <div class="grid-2">
+            <button id="rSelectBlueBtn" type="button" class="btn btn-sm">Regie: Team Blau ist dran</button>
+            <button id="rSelectRedBtn" type="button" class="btn btn-sm">Regie: Team Rot ist dran</button>
+          </div>
+
+          <button id="rStopTimerBtn" type="button" class="btn btn-sm">Timer stoppen (Leertaste)</button>
+        </div>
+
+        <!-- Regie-Entscheidung nach Timer / Buzzer (kein Auto-Wechsel bei Zeitablauf) -->
+        <div id="rDecisionBox" class="r-box highlight-warn hidden">
+          <div id="rDecisionTitle" style="font-size:13px;font-weight:900;color:#fde68a;">Hat das Team geantwortet?</div>
+          <div id="rDecisionSub" style="font-size:12px;color:var(--ivory);line-height:1.4;"></div>
+          <div class="grid-2">
+            <button id="rDecisionYesBtn" type="button" class="btn btn-ok">Ja, beantwortet (J)</button>
+            <button id="rDecisionNoBtn" type="button" class="btn btn-danger">Nein - Wechsel (N)</button>
+          </div>
+        </div>
+
+        <!-- Konter-Duell Hinweis (wenn Erstteam nicht den höchsten Wert getroffen hat) -->
+        <div id="rFaceoffBox" class="r-box highlight-gold hidden">
+          <div id="rFaceoffTitle" style="font-size:13px;font-weight:900;color:var(--gold-bright);">Konter-Duell aktiv</div>
+          <div id="rFaceoffSub" style="font-size:12px;color:var(--ivory);line-height:1.4;"></div>
+          <div id="rCounterStartRow" class="grid-2 hidden">
+            <button id="rStartCounterTimerBtn" type="button" class="btn btn-gold">Konter starten (10s)</button>
+            <button id="rUnlockCounterBtn" type="button" class="btn">Direkt freigeben</button>
+          </div>
+          <button id="rSkipFaceoffBtn" type="button" class="btn btn-sm">Konter überspringen (Runde direkt weiter)</button>
+        </div>
+
+        <!-- Fehler-X & Abstauben -->
+        <div class="r-box">
+          <div class="row" style="justify-content:space-between;">
+            <span class="r-panel-title">Fehler &amp; Abstauben</span>
+            <div class="r-strike-pills">
+              <div id="rStrike1" class="r-strike-pill">X</div>
+              <div id="rStrike2" class="r-strike-pill">X</div>
+              <div id="rStrike3" class="r-strike-pill">X</div>
+            </div>
+          </div>
+
+          <div id="rStealBanner" class="hidden" style="padding:9px 11px;border-radius:9px;border:1.5px solid var(--gold);background:rgba(212,175,55,0.16);font-size:12.5px;font-weight:800;color:var(--gold-bright);line-height:1.4;"></div>
+
+          <div class="grid-2">
+            <button id="rAddStrikeBtn" type="button" class="btn btn-danger btn-lg">Fehler +1 (X)</button>
+            <button id="rClearStrikesBtn" type="button" class="btn btn-sm">Fehler zurücksetzen</button>
+          </div>
+        </div>
+
+        <!-- Runden-Pot & Vergabe -->
+        <div class="r-box">
+          <div class="row" style="justify-content:space-between;">
+            <span id="rPotHeading" class="r-panel-title">Runden-Pot</span>
+            <span id="rPotDisplay" style="font-size:22px;font-weight:900;color:var(--gold-bright);">0 Pkt</span>
+          </div>
+          <div class="grid-2">
+            <button id="rAwardBlueBtn" type="button" class="btn btn-blue">Pot an Team Blau</button>
+            <button id="rAwardRedBtn" type="button" class="btn btn-red">Pot an Team Rot</button>
+          </div>
+          <button id="rResetRoundBtn" type="button" class="btn btn-sm">Diese Runde zurücksetzen</button>
+        </div>
+
+        <!-- Punktestand & Feinkorrektur -->
+        <div class="r-score-grid">
+          <div id="rTeamBlueBox" class="r-team-box blue">
+            <div id="rScoreBlueLbl" style="font-size:12px;font-weight:800;color:#93c5fd;text-transform:uppercase;">Team Blau</div>
+            <div id="rScoreBlue" class="r-team-pts">0</div>
+            <div class="grid-2">
+              <button id="rBlueMinusBtn" type="button" class="btn btn-sm">-5</button>
+              <button id="rBluePlusBtn" type="button" class="btn btn-sm">+5</button>
+            </div>
+          </div>
+
+          <div id="rTeamRedBox" class="r-team-box red">
+            <div id="rScoreRedLbl" style="font-size:12px;font-weight:800;color:#fca5a5;text-transform:uppercase;">Team Rot</div>
+            <div id="rScoreRed" class="r-team-pts">0</div>
+            <div class="grid-2">
+              <button id="rRedMinusBtn" type="button" class="btn btn-sm">-5</button>
+              <button id="rRedPlusBtn" type="button" class="btn btn-sm">+5</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       MODAL 1: SUPABASE, GITHUB-EXPORT & SELBSTTEST
+  ========================================================= -->
+  <div id="dbModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">Supabase Live-Sync, GitHub-Export &amp; Test</h2>
+        <button id="closeDbModalBtn" type="button" class="btn btn-sm">Schließen</button>
+      </div>
+
+      <div class="field">
+        <label for="sbUrlInput">Supabase Project URL (z. B. https://xxxx.supabase.co)</label>
+        <input id="sbUrlInput" type="url" placeholder="https://dein-projekt.supabase.co" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="sbKeyInput">Supabase Publishable / Anon Key</label>
+        <input id="sbKeyInput" type="text" placeholder="sb_publishable_... oder eyJ..." autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="dbRoomInput">Raum-Code (auf Regie &amp; Beamer gleich)</label>
+        <input id="dbRoomInput" type="text" placeholder="junef-silvester-2026" autocomplete="off" />
+      </div>
+
+      <div id="dbTestStatus" class="status-pill muted" style="align-self:flex-start;white-space:normal;text-align:left;line-height:1.4;">Noch nicht getestet</div>
+
+      <div class="grid-2">
+        <button id="saveAndTestDbBtn" type="button" class="btn btn-gold">Speichern &amp; Testen</button>
+        <button id="clearDbBtn" type="button" class="btn btn-danger">Zugangsdaten löschen</button>
+      </div>
+
+      <button id="exportGithubHtmlBtn" type="button" class="btn btn-ok btn-lg">
+        Fertige index.html mit dieser Supabase-Config herunterladen (für GitHub)
+      </button>
+
+      <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <div class="row" style="justify-content:space-between;">
+          <span class="r-panel-title">Eingebauter Selbsttest (19 Prüfdurchläufe · 100 % isoliert)</span>
+          <button id="runSelfTestBtn" type="button" class="btn btn-sm btn-gold">Alle Tests starten</button>
+        </div>
+        <div id="selfTestLog" class="test-log">
+          <div style="color:var(--muted);">Klicke auf „Alle Tests starten“, um das Spiel komplett getrennt vom Live-Spielfeld durchzuprüfen (sendet nichts an Beamer oder Supabase).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: BEAMER-LINK KOPIEREN
+  ========================================================= -->
+  <div id="linkModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">Beamer-Link (für SongBeamer / 2. Gerät)</h2>
+        <button id="closeLinkModalBtn" type="button" class="btn btn-sm">Schließen</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.45;">
+        Öffne diesen Link auf dem Beamer-PC (enthält automatisch Raum-Code &amp; Supabase-Verbindung). Drücke dort <strong>F</strong> oder mache einen <strong>Doppelklick</strong> für echtes Vollbild.
+      </p>
+      <div class="field">
+        <textarea id="beamerLinkOutput" rows="3" readonly></textarea>
+      </div>
+      <div class="grid-2">
+        <button id="copyBeamerLinkBtn" type="button" class="btn btn-gold">Link kopieren</button>
+        <button id="openBeamerFromLinkBtn" type="button" class="btn">Direkt im neuen Tab öffnen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: SPIEL ZURÜCKSETZEN (BESTÄTIGUNG)
+  ========================================================= -->
+  <div id="resetConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 class="modal-title">Gesamtes Spiel zurücksetzen?</h2>
+        <button id="cancelResetModalBtn" type="button" class="btn btn-sm">Schließen</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5;">
+        Alle Punkte von Team Blau und Team Rot, alle aufgedeckten Antworten und alle erledigten Runden werden auf 0 zurückgesetzt.
+      </p>
+      <div class="grid-2">
+        <button id="cancelResetBtn2" type="button" class="btn">Abbrechen</button>
+        <button id="confirmResetBtn" type="button" class="btn btn-danger">Ja, alles zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gold-Konfetti-Canvas (global über Beamer & Regie, klickdurchlässig) -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div id="toast"></div>
+
+  <script>
+// ... existing code ... -->
+    var state = createDefaultState();
+    var dbConfig = { sbUrl: DEFAULT_SB_URL, sbKey: DEFAULT_SB_KEY, room: DEFAULT_ROOM };
+    var currentView = "launcher";
+    var muted = false;
+    var lastHandledFxTs = 0;
+    var isRunningSelfTest = false;
+
+    // Sync-Variablen
+// ... existing code ... -->
+    var toastTimer = null;
+    function showToast(msg) {
+      if (isRunningSelfTest) return;
+      var el = document.getElementById("toast");
+      if (!el) return;
+// ... existing code ... -->
+    // =========================================================
+    // 4. REINES GOLD-KONFETTI (CANVAS · ZEITBASIERT FÜR 60/120HZ)
+    // =========================================================
+    var confettiParts = [];
+    var confettiRunning = false;
+    var confettiLastTime = 0;
+
+    function launchGoldConfetti(count) {
+      if (isRunningSelfTest) return;
+      var canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      var w = window.innerWidth || 1280;
+      var h = window.innerHeight || 720;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      var golds = ["#f7dc79", "#d4af37", "#ffe89e", "#c9971d", "#fff2be", "#b8860b", "#ffd700"];
+      var n = count || 150;
+      for (var i = 0; i < n; i++) {
+        var mode = i % 3;
+        var px, py, vx, vy;
+        if (mode === 0) {
+          // Gold-Regen von oben
+          px = Math.random() * w;
+          py = -16 - Math.random() * 140;
+          vx = (Math.random() - 0.5) * 210;
+          vy = 140 + Math.random() * 260;
+        } else if (mode === 1) {
+          // Gold-Kanone links
+          px = -10;
+          py = h * (0.28 + Math.random() * 0.42);
+          vx = 280 + Math.random() * 440;
+          vy = -340 - Math.random() * 260;
+        } else {
+          // Gold-Kanone rechts
+          px = w + 10;
+          py = h * (0.28 + Math.random() * 0.42);
+          vx = -280 - Math.random() * 440;
+          vy = -340 - Math.random() * 260;
+        }
+
+        confettiParts.push({
+          x: px,
+          y: py,
+          vx: vx,
+          vy: vy,
+          w: 9 + Math.random() * 9,
+          h: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 11,
+          color: golds[i % golds.length],
+          life: 2.6 + Math.random() * 1.4,
+          maxLife: 4.0
+        });
+      }
+
+      if (!confettiRunning) {
+        confettiRunning = true;
+        confettiLastTime = performance.now();
+        requestAnimationFrame(stepConfetti);
+      }
+    }
+
+    function stepConfetti(now) {
+      var canvas = document.getElementById("confettiCanvas");
+      if (!canvas) { confettiRunning = false; return; }
+      var dt = Math.min(0.05, Math.max(0.004, (now - confettiLastTime) / 1000));
+      confettiLastTime = now;
+
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (var i = confettiParts.length - 1; i >= 0; i--) {
+        var p = confettiParts[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= Math.pow(0.985, dt * 60);
+        p.vy += 420 * dt;
+        p.rot += p.vrot * dt;
+        p.life -= dt;
+        if (p.life <= 0 || p.y > canvas.height + 60) {
+          confettiParts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.min(1, p.life / 0.75);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+
+      if (confettiParts.length > 0) {
+        requestAnimationFrame(stepConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    // =========================================================
+    // 5. PERSISTENZ, BROADCASTCHANNEL & SUPABASE-SYNC
+// ... existing code ... -->
+    function broadcastState() {
+      if (isRunningSelfTest) return;
+      saveLocalState();
+      if (bc) {
+        try { bc.postMessage({ type: "state", payload: state }); } catch (e) {}
+      }
+      if (hasSupabaseConfig()) {
+        pushStateToSupabase();
+      }
+    }
+
+    function commit(mutatorFn) {
+// ... existing code ... -->
+    function handleFx(fx) {
+      if (isRunningSelfTest) return;
+      if (!fx || !fx.ts || fx.ts <= lastHandledFxTs) return;
+      lastHandledFxTs = fx.ts;
+// ... existing code ... -->
+      } else if (fx.type === "steal_fail") {
+        playSfx("strike");
+        if (currentView === "beamer") {
+          showStrikeOverlay(1);
+        }
+        setTimeout(function () {
+          if (isRunningSelfTest) return;
+          playSfx("win");
+          if (currentView === "beamer") {
+            showBannerOverlay(teamName(fx.winner), "+" + (fx.points || 0) + " Pkt", fx.winner === 1 ? "blue" : "red", 2400);
+          }
+          launchGoldConfetti(160);
+          setTimeout(function () { launchGoldConfetti(90); }, 420);
+        }, 1200);
+      } else if (fx.type === "round_win") {
+        playSfx("win");
+        if (currentView === "beamer") {
+          showBannerOverlay(teamName(fx.team), "+" + (fx.points || 0) + " Pkt", fx.team === 1 ? "blue" : "red", 2400);
+        }
+        launchGoldConfetti(160);
+        setTimeout(function () { launchGoldConfetti(90); }, 420);
+      } else if (fx.type === "confetti") {
+        playSfx("win");
+        launchGoldConfetti(180);
+      }
+    }
+
+    function renderBeamerTutorial() {
+// ... existing code ... -->
+    function mountBeamer() {
+      var view = document.getElementById("view-beamer");
+
+      // Reine Projektions-Ansicht: nur lautloses Vollbild per Doppelklick oder Taste F
+      view.addEventListener("dblclick", function () {
+        if (isAnyModalOpen()) return;
+        toggleBeamerFullscreen();
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (currentView !== "beamer" || isAnyModalOpen()) return;
+        if (ev.key === "f" || ev.key === "F") {
+          toggleBeamerFullscreen();
+        }
+      });
+    }
+
+    // =========================================================
+    // 9. REGIE-PULT RENDERING & STEUERUNG
+// ... existing code ... -->
+      document.getElementById("rLinkBtn").addEventListener("click", openLinkModal);
+      document.getElementById("rDbBtn").addEventListener("click", openDbModal);
+      document.getElementById("rResetGameBtn").addEventListener("click", function () {
+        blurActiveElement();
+        document.getElementById("resetConfirmModal").classList.remove("hidden");
+      });
+
+      // Szenen
+// ... existing code ... -->
+      // Tastenkürzel für die Regie (komplett gesperrt, sobald ein Modal/Test-Fenster offen ist)
+      document.addEventListener("keydown", function (ev) {
+        if (currentView !== "regie") return;
+        if (isAnyModalOpen()) {
+          if (ev.key === "Escape") {
+            ev.preventDefault();
+            closeAllModals();
+          }
+          return;
+        }
+        var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select" || (ev.target && ev.target.isContentEditable)) return;
+
+        var k = ev.key;
+// ... existing code ... -->
+    // =========================================================
+    // 10. MODALE, BEAMER-LINK, GITHUB-EXPORT & SELBSTTEST (19 TESTS)
+    // =========================================================
+    function blurActiveElement() {
+      try {
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      } catch (e) {}
+    }
+
+    function isAnyModalOpen() {
+      var modalIds = ["dbModal", "linkModal", "resetConfirmModal"];
+      for (var i = 0; i < modalIds.length; i++) {
+        var el = document.getElementById(modalIds[i]);
+        if (el && !el.classList.contains("hidden")) return true;
+      }
+      return false;
+    }
+
+    function closeAllModals() {
+      var modalIds = ["dbModal", "linkModal", "resetConfirmModal"];
+      for (var i = 0; i < modalIds.length; i++) {
+        var el = document.getElementById(modalIds[i]);
+        if (el) el.classList.add("hidden");
+      }
+      blurActiveElement();
+    }
+
+    function buildBeamerUrl() {
+// ... existing code ... -->
+    function openDbModal() {
+      blurActiveElement();
+      document.getElementById("sbUrlInput").value = dbConfig.sbUrl || "";
+      document.getElementById("sbKeyInput").value = dbConfig.sbKey || "";
+      document.getElementById("dbRoomInput").value = dbConfig.room || DEFAULT_ROOM;
+// ... existing code ... -->
+    function openLinkModal() {
+      blurActiveElement();
+      document.getElementById("beamerLinkOutput").value = buildBeamerUrl();
+      document.getElementById("linkModal").classList.remove("hidden");
+    }
+// ... existing code ... -->
+      var savedState = JSON.parse(JSON.stringify(state));
+      var savedView = currentView;
+      var savedMuted = muted;
+      muted = true;
+      isRunningSelfTest = true;
+
+      try {
+// ... existing code ... -->
+        check("Alle 21 Fragen exakt 100 Punkte", QUESTIONS.length === 21 && badQ.length === 0, badQ.length === 0 ? "21 / 21 exakt 100" : badQ.join(", "));
+
+        // 3. Keine Emojis in der gesamten UI & Frage 2 enthält "Jonas"
+        var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+        var hasEmoji = emojiRegex.test(document.body.textContent || "");
+        var q2HasJonas = QUESTIONS[1] && QUESTIONS[1].answers.some(function (a) { return a.label === "Jonas"; });
+        check("Keine Emojis & Frage 2 enthält 'Jonas'", !hasEmoji && q2HasJonas, q2HasJonas ? "Sauber & Jonas aktiv" : "Prüfen");
+
+        // 4. Frage startet verdeckt und wird erst durch Regie-Klick sichtbar
+        state = createDefaultState();
+        selectQuestion(0);
+        var startsHidden = (state.questionRevealed === false);
+        toggleQuestionReveal();
+        var shownAfterClick = (state.questionRevealed === true);
+        check("Frage startet verdeckt bis Regie-Freigabe", startsHidden && shownAfterClick, "Verdeckt -> Sichtbar");
+
+        // 5. Klick-Sperre vor Buzzer / Regie-Freigabe
+// ... existing code ... -->
+        check(
+          "Team-Banner nur bei echtem Team-Wechsel (kein Doppel-Popup)",
+          firstBuzzBanner && sameTeamNoBanner && switchToRedBanner && counterWinNoDupBanner,
+          "Nur bei echtem Wechsel"
+        );
+
+        // 18. Modal-Trennung & Rundensieg-Konfetti-FX
+        state = createDefaultState();
+        selectQuestion(0);
+        startBuzzer(1, 10);
+        var teamBeforeModalKey = state.activeTeam;
+        var modalOpenCheck = isAnyModalOpen();
+        // Simuliert Tastendruck "n" während das Test-Modal offen ist -> darf NICHT das Team tauschen
+        currentView = "regie";
+        var keyEv = new KeyboardEvent("keydown", { key: "n", bubbles: true, cancelable: true });
+        document.dispatchEvent(keyEv);
+        var modalBlockedKey = (state.activeTeam === teamBeforeModalKey);
+        // Rundensieg über manuelle Pot-Vergabe erzeugt immer round_win (löst Gold-Konfetti aus)
+        manualAwardPot(1);
+        var roundWinFxOk = !!(state.fx && state.fx.type === "round_win" && state.fx.team === 1);
+        check(
+          "Test-Modal komplett vom Spielfeld getrennt & Rundensieg-Konfetti aktiv",
+          modalOpenCheck && modalBlockedKey && roundWinFxOk,
+          "Modal isoliert · Konfetti bei Rundensieg"
+        );
+      } catch (err) {
+        check("Laufzeitfehler im Selbsttest", false, err && err.message ? err.message : String(err));
+      } finally {
+        state = savedState;
+        currentView = savedView;
+        muted = savedMuted;
+        bRenderedQIdx = -1;
+        bRenderedTutStep = -1;
+        isRunningSelfTest = false;
+        renderCurrentView();
+      }
+// ... existing code ... -->
+    function mountModals() {
+      // Klicks/Tasten innerhalb eines Modals dürfen niemals nach hinten ins Spielfeld durchdringen
+      var modalIds = ["dbModal", "linkModal", "resetConfirmModal"];
+      for (var m = 0; m < modalIds.length; m++) {
+        var backdrop = document.getElementById(modalIds[m]);
+        if (!backdrop) continue;
+        backdrop.addEventListener("click", function (ev) { ev.stopPropagation(); });
+        backdrop.addEventListener("dblclick", function (ev) { ev.stopPropagation(); });
+        backdrop.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); });
+        backdrop.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") {
+            ev.preventDefault();
+            closeAllModals();
+          }
+          ev.stopPropagation();
+        });
+      }
+
+      document.getElementById("closeDbModalBtn").addEventListener("click", function () {
+        document.getElementById("dbModal").classList.add("hidden");
+        blurActiveElement();
+      });
+// ... existing code ... -->
+      document.getElementById("closeLinkModalBtn").addEventListener("click", function () {
+        document.getElementById("linkModal").classList.add("hidden");
+        blurActiveElement();
+      });
+// ... existing code ... -->
+      document.getElementById("cancelResetModalBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmModal").classList.add("hidden");
+        blurActiveElement();
+      });
+      document.getElementById("cancelResetBtn2").addEventListener("click", function () {
+        document.getElementById("resetConfirmModal").classList.add("hidden");
+        blurActiveElement();
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", function () {
+        document.getElementById("resetConfirmModal").classList.add("hidden");
+        blurActiveElement();
+        resetWholeGame();
+      });
+    }
+
+    // =========================================================
+    // 11. ROUTER & APP-START
+    // =========================================================
+    function setView(viewName) {
+      currentView = viewName;
+      document.getElementById("view-launcher").classList.toggle("hidden", viewName !== "launcher");
+      document.getElementById("view-beamer").classList.toggle("hidden", viewName !== "beamer");
+      document.getElementById("view-regie").classList.toggle("hidden", viewName !== "regie");
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      if (isRunningSelfTest) return;
+      if (currentView === "beamer") renderBeamer();
+      else if (currentView === "regie") renderRegie();
+    }
+// ... existing code ... -->

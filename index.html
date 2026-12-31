@@ -2264,7 +2264,7 @@
         answers: [
           { label: "Kevin Stremel", points: 50 },
           { label: "Anna-Lena", points: 25 },
-          { label: "Jona", points: 25 }
+          { label: "Jonas", points: 25 }
         ],
         runnerUp: "Mascha (1), Violaine (1), Timi Tomi (1), Daniel mit Hennes (1), Calvin Braun (1), Laureen (1)"
       },
@@ -3343,18 +3343,6 @@
       selectQuestion(0);
     }
 
-    function startTurnTimer(ctx, teamNum, seconds, delayMs) {
-      var dur = seconds || 10;
-      ctx.timer = {
-        running: true,
-        duration: dur,
-        startedAt: Date.now() + (delayMs || 0),
-        team: teamNum,
-        expired: false,
-        awaitingDecision: false
-      };
-    }
-
     function startBuzzer(teamNum, seconds) {
       var rcCheck = getRoundContext(state);
       if (rcCheck.ctx.faceoffPhase === "counter" && rcCheck.ctx.activeTeam && teamNum !== rcCheck.ctx.activeTeam) {
@@ -3421,23 +3409,21 @@
         var rc = getRoundContext(s);
         var ctx = rc.ctx;
         var prevTeam = ctx.activeTeam;
+        ctx.timer.running = false;
+        ctx.timer.expired = false;
+        ctx.timer.awaitingDecision = false;
         if (ctx.faceoffPhase === "counter") {
           var targetTeam = ctx.faceoffFirstTeam || ctx.activeTeam || 1;
           ctx.faceoffPhase = "playing";
           ctx.activeTeam = targetTeam;
           ctx.roundUnlocked = true;
           ctx.strikes = 0;
-          var switched = (prevTeam !== targetTeam);
-          startTurnTimer(ctx, targetTeam, 10, switched ? 1400 : 300);
-          if (switched) {
+          if (prevTeam !== targetTeam) {
             s.fx = { type: "team_switch", team: targetTeam, ts: Date.now() };
           }
         } else if (ctx.faceoffPhase === "first") {
           ctx.faceoffPhase = "playing";
           ctx.roundUnlocked = true;
-          if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
-            startTurnTimer(ctx, ctx.activeTeam, 10, 300);
-          }
         }
       });
     }
@@ -3476,7 +3462,6 @@
           ctx.activeTeam = counterT;
           ctx.roundUnlocked = true;
           ctx.strikes = 0;
-          startTurnTimer(ctx, counterT, 10, 1400);
           s.fx = { type: "team_switch", team: counterT, ts: Date.now() };
           return;
         }
@@ -3489,7 +3474,6 @@
             ctx.activeTeam = winnerT;
             ctx.roundUnlocked = true;
             ctx.strikes = 0;
-            startTurnTimer(ctx, winnerT, 10, changedBack ? 1500 : 300);
             if (changedBack) {
               s.fx = { type: "team_switch", team: winnerT, ts: Date.now() };
             }
@@ -3507,7 +3491,6 @@
         var nextTeam = otherTeam(ctx.activeTeam || 1);
         ctx.activeTeam = nextTeam;
         ctx.roundUnlocked = true;
-        startTurnTimer(ctx, nextTeam, 10, 1400);
         s.fx = { type: "team_switch", team: nextTeam, ts: Date.now() };
       });
     }
@@ -3566,7 +3549,7 @@
           return;
         }
 
-        // Buzzer-/Konter-Duell: Erstes Team rät zuerst
+        // Buzzer-/Konter-Duell: Erstes Team rät zuerst (kein Auto-Timer danach!)
         if (ctx.faceoffPhase === "first" || ctx.faceoffPhase === "idle") {
           var hitPts = rc.answers[ansIdx] ? rc.answers[ansIdx].points : 0;
           var maxPts = getMaxAnswerPoints(rc.answers);
@@ -3580,8 +3563,6 @@
             if (ctx.revealed.length >= rc.answers.length) {
               finalizeRoundAwardInternal(s, rc, firstTeam, calcContextPot(ctx, rc.answers));
             } else {
-              // Kein Konter nötig -> Team ist direkt wieder mit 10s-Timer unter Zeitdruck (ohne erneutes Team-Banner)
-              startTurnTimer(ctx, firstTeam, 10, 900);
               s.fx = { type: "reveal", ts: Date.now() };
             }
           } else {
@@ -3591,7 +3572,6 @@
             ctx.activeTeam = counterTeam;
             ctx.roundUnlocked = true;
             ctx.strikes = 0;
-            startTurnTimer(ctx, counterTeam, 10, 1500);
             s.fx = { type: "reveal_and_switch", team: counterTeam, ts: Date.now() };
           }
           return;
@@ -3613,13 +3593,10 @@
 
           if (ctx.revealed.length >= rc.answers.length) {
             finalizeRoundAwardInternal(s, rc, roundOwner, calcContextPot(ctx, rc.answers));
+          } else if (ownerSwitched) {
+            s.fx = { type: "reveal_and_switch", team: roundOwner, ts: Date.now() };
           } else {
-            startTurnTimer(ctx, roundOwner, 10, ownerSwitched ? 1600 : 900);
-            if (ownerSwitched) {
-              s.fx = { type: "reveal_and_switch", team: roundOwner, ts: Date.now() };
-            } else {
-              s.fx = { type: "reveal", ts: Date.now() };
-            }
+            s.fx = { type: "reveal", ts: Date.now() };
           }
           return;
         }
@@ -3629,10 +3606,6 @@
           return;
         }
 
-        // Im laufenden Spiel direkt frischer 10s-Timer für die nächste Antwort (kein Team-Banner)
-        if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
-          startTurnTimer(ctx, ctx.activeTeam, 10, 900);
-        }
         s.fx = { type: "reveal", ts: Date.now() };
       });
     }
@@ -3672,7 +3645,8 @@
           s.fx = { type: "steal_fail", winner: originTeam, points: potBack, ts: Date.now() };
           return;
         }
-        // Fehler während des Buzzer-Eröffnungsversuchs -> Gegenteam ist sofort für Konter dran
+
+        // Fehler während des Buzzer-Eröffnungsversuchs -> Gegenteam ist sofort für Konter dran (kein Auto-Timer)
         if (ctx.faceoffPhase === "first") {
           var firstT = ctx.faceoffFirstTeam || ctx.activeTeam || 1;
           var nextT = otherTeam(firstT);
@@ -3682,7 +3656,6 @@
           ctx.activeTeam = nextT;
           ctx.roundUnlocked = true;
           ctx.strikes = 0;
-          startTurnTimer(ctx, nextT, 10, 1800);
           s.fx = { type: "faceoff_miss_switch", nextTeam: nextT, ts: Date.now() };
           return;
         }
@@ -3695,7 +3668,6 @@
             ctx.activeTeam = winT;
             ctx.roundUnlocked = true;
             ctx.strikes = 0;
-            startTurnTimer(ctx, winT, 10, 1900);
             s.fx = { type: "faceoff_miss_switch", nextTeam: winT, ts: Date.now() };
           } else {
             ctx.faceoffPhase = "idle";
@@ -3719,12 +3691,8 @@
           ctx.stealMode = true;
           ctx.activeTeam = stealer;
           ctx.roundUnlocked = true;
-          startTurnTimer(ctx, stealer, 10, 1800);
           s.fx = { type: "strike_and_switch", count: 3, nextTeam: stealer, ts: Date.now() };
         } else {
-          if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
-            startTurnTimer(ctx, ctx.activeTeam, 10, 1200);
-          }
           s.fx = { type: "strike", count: ctx.strikes, ts: Date.now() };
         }
       });
@@ -4536,7 +4504,7 @@
 
         if (ctx.faceoffPhase === "first") {
           fTitle.textContent = "Eröffnung: " + teamName(ctx.activeTeam);
-          fSub.textContent = "Höchster Wert (" + getMaxAnswerPoints(rc.answers) + " Pkt) startet sofort die Runde mit 10s-Timer. Bei einem niedrigeren Wert oder Fehler darf erst " + teamName(otherTeam(ctx.activeTeam || 1)) + " kontern.";
+          fSub.textContent = "Höchster Wert (" + getMaxAnswerPoints(rc.answers) + " Pkt) startet sofort die Runde. Bei einem niedrigeren Wert oder Fehler darf erst " + teamName(otherTeam(ctx.activeTeam || 1)) + " kontern.";
           skipBtn.textContent = "Direkt ohne Konter weiterspielen";
         } else {
           var cTeam = ctx.activeTeam || otherTeam(ctx.faceoffFirstTeam || 1);
@@ -4874,13 +4842,11 @@
         state.roundUnlocked = true;
         state.revealed = [0]; // 46 Pkt
         var potBefore = calcRevealedPot(state);
-        state.strikes = 2;
-        addStrike();
-        check(
-          "3 Fehler wechseln Rot direkt auf Blau (frei + 10s-Timer + Pot eingefroren)",
-          state.activeTeam === 1 && state.stealMode === true && state.stealPot === potBefore && state.stealOriginTeam === 2 && isInputUnlocked(state) && state.timer.running === true && state.timer.team === 1,
-          "Blau direkt aktiv (10s), Pot=" + state.stealPot
-        );
+        // 3. Keine Emojis in der gesamten UI & Frage 2 enthält "Jonas"
+        var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+        var hasEmoji = emojiRegex.test(document.body.textContent || "");
+        var q2HasJonas = QUESTIONS[1] && QUESTIONS[1].answers.some(function (a) { return a.label === "Jonas"; });
+        check("Keine Emojis & Frage 2 enthält 'Jonas'", !hasEmoji && q2HasJonas, q2HasJonas ? "Sauber & Jonas aktiv" : "Prüfen");
 
         // 5. Klick-Sperre vor Buzzer / Regie-Freigabe
         state = createDefaultState();
@@ -4903,15 +4869,15 @@
           "Team Blau bleibt aktiv"
         );
 
-        // 7. Regie-Entscheidung "Nein - Wechsel" schaltet auf Gegenteam
+        // 7. Regie-Entscheidung "Nein - Wechsel" schaltet auf Gegenteam (ohne Auto-Timer)
         switchTeamAfterDecision();
         check(
-          "Regie-Wechsel nach Timer-Ende",
-          state.activeTeam === 2 && state.timer.awaitingDecision === false,
-          "Blau -> Rot"
+          "Regie-Wechsel nach Timer-Ende (ohne Auto-Timer)",
+          state.activeTeam === 2 && state.timer.awaitingDecision === false && state.timer.running === false,
+          "Blau -> Rot, Timer aus"
         );
 
-        // 8. 3 Fehler wechseln automatisch zum Gegenteam & frieren Abstaub-Pot ein
+        // 8. 3 Fehler wechseln automatisch zum Gegenteam & frieren Abstaub-Pot ein (ohne Auto-Timer)
         state = createDefaultState();
         state.scene = "game";
         state.faceoffPhase = "playing";
@@ -4922,9 +4888,9 @@
         state.strikes = 2;
         addStrike();
         check(
-          "3 Fehler wechseln Rot auf Blau + Pot friert ein",
-          state.activeTeam === 1 && state.stealMode === true && state.stealPot === potBefore && state.stealOriginTeam === 2,
-          "Blau aktiv, Pot=" + state.stealPot
+          "3 Fehler wechseln Rot direkt auf Blau (frei, Pot eingefroren, kein Auto-Timer)",
+          state.activeTeam === 1 && state.stealMode === true && state.stealPot === potBefore && state.stealOriginTeam === 2 && isInputUnlocked(state) && state.timer.running === false,
+          "Blau direkt aktiv, Pot=" + state.stealPot
         );
 
         // 9. Abstaub-Treffer vergibt Pot automatisch an Abstaub-Team + löst Rest auf
@@ -4967,35 +4933,34 @@
           "Übung Rot=45, Echt=0:0"
         );
 
-        // 12. Konter-Duell (Tutorial & Quiz): Platz 2 schaltet DIREKT auf Gegenteam um (frei + 10s-Timer)
+        // 12. Konter-Duell (Tutorial & Quiz): Platz 2 schaltet DIREKT auf Gegenteam um (frei, kein Auto-Timer)
         state = createDefaultState();
         setTutorialStep(3); // Haustier: Hund 45, Katze 35, Hamster 12, Fisch 8
-        startBuzzer(2, 10); // Rot buzzert
+        startBuzzer(2, 10); // Rot buzzert (Timer läuft manuell)
         revealAnswer(1); // Rot trifft Platz 2 (Katze = 35 < 45)
         var switchedDirectlyToBlue = (
           state.tutorial.faceoffPhase === "counter" &&
           state.tutorial.activeTeam === 1 &&
           isInputUnlocked(state) &&
-          state.tutorial.timer.running === true &&
-          state.tutorial.timer.team === 1
+          state.tutorial.timer.running === false
         );
         revealAnswer(0); // Blau trifft direkt ohne Extra-Klick Platz 1 (Hund = 45 > 35) -> Blau übernimmt!
-        var blueWonCounter = (state.tutorial.faceoffPhase === "playing" && state.tutorial.activeTeam === 1 && state.tutorial.revealed.indexOf(0) !== -1);
+        var blueWonCounter = (state.tutorial.faceoffPhase === "playing" && state.tutorial.activeTeam === 1 && state.tutorial.revealed.indexOf(0) !== -1 && state.tutorial.timer.running === false);
         check(
-          "Konter-Direktwechsel (Tutorial): Rot Platz 2 schaltet sofort auf Blau (frei + 10s)",
+          "Konter-Direktwechsel (Tutorial): Rot Platz 2 schaltet sofort auf Blau (ohne Auto-Timer)",
           switchedDirectlyToBlue && blueWonCounter,
-          "Katze 35 -> direkt Blau (10s) -> Hund 45 übernimmt"
+          "Katze 35 -> direkt Blau -> Hund 45 übernimmt"
         );
 
         // 13. Konter-Duell (Quiz): Niedrigerer Wert legt vor & Erstteam spielt weiter
         state = createDefaultState();
         selectQuestion(0); // Frage 1: 46, 20, 20, 7, 7
         startBuzzer(1, 10);
-        revealAnswer(1); // Blau trifft 20 Pkt -> direkt Wechsel zu Rot (frei + 10s-Timer)
+        revealAnswer(1); // Blau trifft 20 Pkt -> direkt Wechsel zu Rot (frei, kein Auto-Timer)
         revealAnswer(3); // Rot trifft direkt 7 Pkt (<= 20) -> Blau spielt weiter, 27 Pkt im Pot
         check(
           "Konter-Duell: Direkter Wechsel & niedrigerer Wert legt Erstteam Punkte vor",
-          state.faceoffPhase === "playing" && state.activeTeam === 1 && calcRevealedPot(state) === 27,
+          state.faceoffPhase === "playing" && state.activeTeam === 1 && calcRevealedPot(state) === 27 && state.timer.running === false,
           "Rot 7 <= 20 -> Blau spielt (Pot 27)"
         );
 
@@ -5029,18 +4994,21 @@
           (!!hJwt.Authorization);
         check("Supabase URL-Bereinigung & Publishable-Key-Header", sbFixOk, "Kein /rest/v1-404 & kein Bearer-401");
 
-        // 16. Auto-Timer startet direkt nach Höchstwert (kein Konter) & bei weiteren Antworten im Zug
+        // 16. Timer startet NUR manuell per Buzzer (kein Auto-Timer nach Antworten oder Fehlern)
         state = createDefaultState();
         selectQuestion(0); // Frage 1: Platz 1 = 46 Pkt (Höchstwert)
         startBuzzer(1, 10);
-        revealAnswer(0); // Höchstwert getroffen -> direkt playing + 10s Auto-Timer ohne Banner
-        var autoTimerOnTop = (state.faceoffPhase === "playing" && state.timer.running === true && state.timer.team === 1 && state.fx.type === "reveal");
-        revealAnswer(1); // Nächste Antwort im Zug -> wieder 10s Auto-Timer ohne Team-Banner
-        var autoTimerOnNext = (state.timer.running === true && state.timer.team === 1 && state.fx.type === "reveal");
+        var manualBuzzerStartsTimer = (state.timer.running === true && state.timer.team === 1);
+        revealAnswer(0); // Höchstwert getroffen -> Timer stoppt & startet NICHT neu
+        var noAutoTimerOnTop = (state.faceoffPhase === "playing" && state.timer.running === false && state.fx.type === "reveal");
+        revealAnswer(1); // Nächste Antwort im Zug -> wieder KEIN Auto-Timer
+        var noAutoTimerOnNext = (state.timer.running === false && state.fx.type === "reveal");
+        addStrike(); // Fehler 1 -> wieder KEIN Auto-Timer
+        var noAutoTimerOnStrike = (state.timer.running === false && state.strikes === 1);
         check(
-          "Auto-10s-Timer nach Höchstwert & weiteren Antworten aktiv",
-          autoTimerOnTop && autoTimerOnNext,
-          "Direkt 10s-Timer ohne Pause"
+          "Timer läuft nur manuell beim Buzzer (kein Auto-Timer danach)",
+          manualBuzzerStartsTimer && noAutoTimerOnTop && noAutoTimerOnNext && noAutoTimerOnStrike,
+          "Nur beim manuellen Buzzer aktiv"
         );
 
         // 17. Team-Banner erscheint NUR bei echtem Wechsel (nicht wiederholt für dasselbe Team)
@@ -5050,10 +5018,10 @@
         var firstBuzzBanner = !!(state.fx && state.fx.teamChanged === true);
         startBuzzer(1, 10); // 1 -> 1: schon Blau -> KEIN Banner
         var sameTeamNoBanner = !!(state.fx && state.fx.teamChanged === false);
-        revealAnswer(1); // Blau trifft 20 Pkt (< 46) -> direkter Wechsel zu Rot (Banner erlaubt, sofort frei + 10s)
-        var switchToRedBanner = !!(state.fx && state.fx.type === "reveal_and_switch" && state.fx.team === 2 && isInputUnlocked(state));
-        revealAnswer(0); // Rot trifft direkt 46 Pkt (> 20) -> Rot bleibt dran -> KEIN zweites Rot-Banner + Auto-Timer
-        var counterWinNoDupBanner = !!(state.fx && state.fx.type === "reveal" && state.timer.running === true);
+        revealAnswer(1); // Blau trifft 20 Pkt (< 46) -> direkter Wechsel zu Rot (Banner erlaubt, sofort frei, kein Auto-Timer)
+        var switchToRedBanner = !!(state.fx && state.fx.type === "reveal_and_switch" && state.fx.team === 2 && isInputUnlocked(state) && state.timer.running === false);
+        revealAnswer(0); // Rot trifft direkt 46 Pkt (> 20) -> Rot bleibt dran -> KEIN zweites Rot-Banner & kein Auto-Timer
+        var counterWinNoDupBanner = !!(state.fx && state.fx.type === "reveal" && state.timer.running === false);
         check(
           "Team-Banner nur bei echtem Team-Wechsel (kein Doppel-Popup)",
           firstBuzzBanner && sameTeamNoBanner && switchToRedBanner && counterWinNoDupBanner,

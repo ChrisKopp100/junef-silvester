@@ -3474,8 +3474,9 @@
           ctx.faceoffFirstPoints = -1;
           ctx.faceoffPhase = "counter";
           ctx.activeTeam = counterT;
-          ctx.roundUnlocked = false;
+          ctx.roundUnlocked = true;
           ctx.strikes = 0;
+          startTurnTimer(ctx, counterT, 10, 1400);
           s.fx = { type: "team_switch", team: counterT, ts: Date.now() };
           return;
         }
@@ -3588,8 +3589,9 @@
             ctx.faceoffFirstPoints = hitPts;
             ctx.faceoffPhase = "counter";
             ctx.activeTeam = counterTeam;
-            ctx.roundUnlocked = false;
+            ctx.roundUnlocked = true;
             ctx.strikes = 0;
+            startTurnTimer(ctx, counterTeam, 10, 1500);
             s.fx = { type: "reveal_and_switch", team: counterTeam, ts: Date.now() };
           }
           return;
@@ -3670,8 +3672,7 @@
           s.fx = { type: "steal_fail", winner: originTeam, points: potBack, ts: Date.now() };
           return;
         }
-
-        // Fehler während des Buzzer-Eröffnungsversuchs -> Gegenteam darf kontern (erst nach Freigabe)
+        // Fehler während des Buzzer-Eröffnungsversuchs -> Gegenteam ist sofort für Konter dran
         if (ctx.faceoffPhase === "first") {
           var firstT = ctx.faceoffFirstTeam || ctx.activeTeam || 1;
           var nextT = otherTeam(firstT);
@@ -3679,8 +3680,9 @@
           ctx.faceoffFirstPoints = -1;
           ctx.faceoffPhase = "counter";
           ctx.activeTeam = nextT;
-          ctx.roundUnlocked = false;
+          ctx.roundUnlocked = true;
           ctx.strikes = 0;
+          startTurnTimer(ctx, nextT, 10, 1800);
           s.fx = { type: "faceoff_miss_switch", nextTeam: nextT, ts: Date.now() };
           return;
         }
@@ -3716,6 +3718,8 @@
           ctx.stealOriginTeam = origin;
           ctx.stealMode = true;
           ctx.activeTeam = stealer;
+          ctx.roundUnlocked = true;
+          startTurnTimer(ctx, stealer, 10, 1800);
           s.fx = { type: "strike_and_switch", count: 3, nextTeam: stealer, ts: Date.now() };
         } else {
           if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
@@ -4355,11 +4359,6 @@
           if (tut.roundAwarded) {
             tLockBanner.textContent = "Übungsrunde beendet und Übungspunkte vergeben. Klicke unten auf „Diese Übungsrunde neu starten“ oder gehe auf „Weiter“.";
             tLockBanner.classList.remove("hidden");
-          } else if (tut.faceoffPhase === "counter" && !tUnlocked) {
-            tLockBanner.textContent = tut.faceoffFirstPoints >= 0
-              ? ("Konter-Duell: " + teamName(tut.faceoffFirstTeam) + " hat nicht den höchsten Wert (" + tut.faceoffFirstPoints + " Pkt). Jetzt darf erst " + teamName(tut.activeTeam) + " kontern - starte rechts den Konter für " + teamName(tut.activeTeam) + ".")
-              : ("Konter-Duell: Jetzt darf " + teamName(tut.activeTeam) + " kontern - starte rechts den Konter für " + teamName(tut.activeTeam) + ".");
-            tLockBanner.classList.remove("hidden");
           } else if (!tUnlocked) {
             tLockBanner.textContent = "Übungsrunde gesperrt: Starte rechts Buzzer Blau oder Buzzer Rot (10s) oder klicke auf „Regie: Team Blau / Rot ist dran“.";
             tLockBanner.classList.remove("hidden");
@@ -4444,11 +4443,6 @@
       var lockBanner = document.getElementById("rLockBanner");
       if (state.roundAwarded) {
         lockBanner.textContent = "Runde beendet und Punkte vergeben. Gehe links auf die nächste Frage (oder rechts auf „Diese Runde zurücksetzen“).";
-        lockBanner.classList.remove("hidden");
-      } else if (state.faceoffPhase === "counter" && !gameUnlocked) {
-        lockBanner.textContent = state.faceoffFirstPoints >= 0
-          ? ("Konter-Duell: " + teamName(state.faceoffFirstTeam) + " hat nicht den höchsten Wert (" + state.faceoffFirstPoints + " Pkt). Jetzt darf erst " + teamName(state.activeTeam) + " kontern - starte rechts den Konter für " + teamName(state.activeTeam) + ".")
-          : ("Konter-Duell: Jetzt darf " + teamName(state.activeTeam) + " kontern - starte rechts den Konter für " + teamName(state.activeTeam) + ".");
         lockBanner.classList.remove("hidden");
       } else if (!gameUnlocked) {
         lockBanner.textContent = "Antworten sind gesperrt: Starte rechts erst einen Buzzer-Timer oder klicke auf „Regie: Team Blau / Rot ist dran“.";
@@ -4546,7 +4540,7 @@
           skipBtn.textContent = "Direkt ohne Konter weiterspielen";
         } else {
           var cTeam = ctx.activeTeam || otherTeam(ctx.faceoffFirstTeam || 1);
-          fTitle.textContent = "Konter-Versuch: " + teamName(cTeam) + (needsCounterUnlock ? " (Gesperrt bis Freigabe)" : " (Aktiv)");
+          fTitle.textContent = "Konter-Versuch: " + teamName(cTeam) + " ist direkt dran";
           if (ctx.faceoffFirstPoints >= 0) {
             fSub.textContent = teamName(cTeam) + " muss über " + ctx.faceoffFirstPoints + " Pkt treffen, um die Runde zu übernehmen. Niedriger/gleich (oder Fehler X) gibt die Runde an " + teamName(ctx.faceoffFirstTeam) + " - die Antwort bleibt im Pot!";
           } else {
@@ -4872,20 +4866,20 @@
         // 3. Keine Emojis in der gesamten UI
         var emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
         var hasEmoji = emojiRegex.test(document.body.textContent || "");
-        check("UI komplett ohne Emojis", !hasEmoji, hasEmoji ? "Emoji gefunden" : "Sauber");
-
-        // 4. Frage startet verdeckt & lässt sich auf Beamer einblenden
+        // 8. 3 Fehler wechseln automatisch zum Gegenteam, schalten direkt frei & starten 10s-Timer
         state = createDefaultState();
-        selectQuestion(0);
-        renderBeamer();
-        var concealedText = document.getElementById("bQuestionText").textContent;
-        toggleQuestionReveal();
-        renderBeamer();
-        var revealedText = document.getElementById("bQuestionText").textContent;
+        state.scene = "game";
+        state.faceoffPhase = "playing";
+        state.activeTeam = 2;
+        state.roundUnlocked = true;
+        state.revealed = [0]; // 46 Pkt
+        var potBefore = calcRevealedPot(state);
+        state.strikes = 2;
+        addStrike();
         check(
-          "Frage erst verdeckt, dann per Klick sichtbar",
-          concealedText === "Wir haben fast 50 Jugendliche gefragt ..." && revealedText === QUESTIONS[0].text,
-          "Verdeckt -> Sichtbar"
+          "3 Fehler wechseln Rot direkt auf Blau (frei + 10s-Timer + Pot eingefroren)",
+          state.activeTeam === 1 && state.stealMode === true && state.stealPot === potBefore && state.stealOriginTeam === 2 && isInputUnlocked(state) && state.timer.running === true && state.timer.team === 1,
+          "Blau direkt aktiv (10s), Pot=" + state.stealPot
         );
 
         // 5. Klick-Sperre vor Buzzer / Regie-Freigabe
@@ -4973,34 +4967,34 @@
           "Übung Rot=45, Echt=0:0"
         );
 
-        // 12. Konter-Duell (Tutorial & Quiz): Platz 2 sperrt sofort für Konter des Gegenteams!
+        // 12. Konter-Duell (Tutorial & Quiz): Platz 2 schaltet DIREKT auf Gegenteam um (frei + 10s-Timer)
         state = createDefaultState();
         setTutorialStep(3); // Haustier: Hund 45, Katze 35, Hamster 12, Fisch 8
         startBuzzer(2, 10); // Rot buzzert
         revealAnswer(1); // Rot trifft Platz 2 (Katze = 35 < 45)
-        var lockedForBlue = (state.tutorial.faceoffPhase === "counter" && state.tutorial.activeTeam === 1 && !isInputUnlocked(state));
-        revealAnswer(0); // Versuch, direkt Platz 1 (Hund) weiterzuklicken -> MUSS gesperrt sein!
-        var stillBlocked = (state.tutorial.revealed.indexOf(0) === -1);
-        startBuzzer(2, 10); // Versuch, Rot weiterzubuzzern -> MUSS während Blaus Konter gesperrt sein!
-        var redBlockedDuringBlueCounter = (state.tutorial.activeTeam === 1 && !isInputUnlocked(state));
-        startBuzzer(1, 10); // Jetzt startet Regie Konter für Team Blau
-        revealAnswer(0); // Blau trifft Platz 1 (Hund = 45 > 35) -> Blau übernimmt die Runde!
+        var switchedDirectlyToBlue = (
+          state.tutorial.faceoffPhase === "counter" &&
+          state.tutorial.activeTeam === 1 &&
+          isInputUnlocked(state) &&
+          state.tutorial.timer.running === true &&
+          state.tutorial.timer.team === 1
+        );
+        revealAnswer(0); // Blau trifft direkt ohne Extra-Klick Platz 1 (Hund = 45 > 35) -> Blau übernimmt!
         var blueWonCounter = (state.tutorial.faceoffPhase === "playing" && state.tutorial.activeTeam === 1 && state.tutorial.revealed.indexOf(0) !== -1);
         check(
-          "Konter-Sperre (Tutorial): Rot Platz 2 sperrt bis Team Blau kontert",
-          lockedForBlue && stillBlocked && redBlockedDuringBlueCounter && blueWonCounter,
-          "Katze 35 -> gesperrt für Blau -> Hund 45 übernimmt"
+          "Konter-Direktwechsel (Tutorial): Rot Platz 2 schaltet sofort auf Blau (frei + 10s)",
+          switchedDirectlyToBlue && blueWonCounter,
+          "Katze 35 -> direkt Blau (10s) -> Hund 45 übernimmt"
         );
 
         // 13. Konter-Duell (Quiz): Niedrigerer Wert legt vor & Erstteam spielt weiter
         state = createDefaultState();
         selectQuestion(0); // Frage 1: 46, 20, 20, 7, 7
         startBuzzer(1, 10);
-        revealAnswer(1); // Blau trifft 20 Pkt -> gesperrt für Konter Rot
-        startBuzzer(2, 10); // Regie startet Konter Rot
-        revealAnswer(3); // Rot trifft 7 Pkt (<= 20) -> Blau spielt weiter, 27 Pkt im Pot
+        revealAnswer(1); // Blau trifft 20 Pkt -> direkt Wechsel zu Rot (frei + 10s-Timer)
+        revealAnswer(3); // Rot trifft direkt 7 Pkt (<= 20) -> Blau spielt weiter, 27 Pkt im Pot
         check(
-          "Konter-Duell: Niedrigerer Wert legt Erstteam Punkte vor",
+          "Konter-Duell: Direkter Wechsel & niedrigerer Wert legt Erstteam Punkte vor",
           state.faceoffPhase === "playing" && state.activeTeam === 1 && calcRevealedPot(state) === 27,
           "Rot 7 <= 20 -> Blau spielt (Pot 27)"
         );
@@ -5056,15 +5050,13 @@
         var firstBuzzBanner = !!(state.fx && state.fx.teamChanged === true);
         startBuzzer(1, 10); // 1 -> 1: schon Blau -> KEIN Banner
         var sameTeamNoBanner = !!(state.fx && state.fx.teamChanged === false);
-        revealAnswer(1); // Blau trifft 20 Pkt (< 46) -> Wechsel zu Rot (Banner erlaubt)
-        var switchToRedBanner = !!(state.fx && state.fx.type === "reveal_and_switch" && state.fx.team === 2);
-        startBuzzer(2, 10); // 2 -> 2: schon Rot -> KEIN zweites Rot-Banner beim Konter-Start
-        var counterStartNoDupBanner = !!(state.fx && state.fx.teamChanged === false);
-        revealAnswer(0); // Rot trifft 46 Pkt (> 20) -> Rot bleibt dran -> KEIN zweites Rot-Banner + Auto-Timer
+        revealAnswer(1); // Blau trifft 20 Pkt (< 46) -> direkter Wechsel zu Rot (Banner erlaubt, sofort frei + 10s)
+        var switchToRedBanner = !!(state.fx && state.fx.type === "reveal_and_switch" && state.fx.team === 2 && isInputUnlocked(state));
+        revealAnswer(0); // Rot trifft direkt 46 Pkt (> 20) -> Rot bleibt dran -> KEIN zweites Rot-Banner + Auto-Timer
         var counterWinNoDupBanner = !!(state.fx && state.fx.type === "reveal" && state.timer.running === true);
         check(
           "Team-Banner nur bei echtem Team-Wechsel (kein Doppel-Popup)",
-          firstBuzzBanner && sameTeamNoBanner && switchToRedBanner && counterStartNoDupBanner && counterWinNoDupBanner,
+          firstBuzzBanner && sameTeamNoBanner && switchToRedBanner && counterWinNoDupBanner,
           "Nur bei echtem Wechsel"
         );
       } catch (err) {

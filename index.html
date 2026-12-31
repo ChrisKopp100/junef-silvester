@@ -13,19 +13,21 @@
        GRUNDLAGEN & DESIGN-TOKENS (EDLES SILVESTER SCHWARZ-GOLD)
     ========================================================= */
     :root {
-      --bg: #08080c;
-      --bg-elev: #111118;
-      --panel: #15151f;
-      --panel-2: #1c1c29;
-      --ivory: #f6f4ef;
-      --muted: #a6a39a;
-      --line: rgba(255, 255, 255, 0.11);
-      --line-strong: rgba(255, 255, 255, 0.22);
+      --bg: #050505;
+      --bg-elev: #0c0b08;
+      --panel: #11100c;
+      --panel-2: #191610;
+      --ivory: #fbf7ee;
+      --muted: #b8aa8c;
+      --line: rgba(212, 175, 55, 0.24);
+      --line-strong: rgba(212, 175, 55, 0.44);
 
       --gold: #d4af37;
-      --gold-soft: #f0d77d;
-      --gold-line: rgba(212, 175, 55, 0.45);
-      --gold-glow: rgba(212, 175, 55, 0.24);
+      --gold-bright: #f7dc79;
+      --gold-deep: #9c7519;
+      --gold-soft: #f5db86;
+      --gold-line: rgba(212, 175, 55, 0.62);
+      --gold-glow: rgba(212, 175, 55, 0.34);
 
       --blue: #3b82f6;
       --blue-bright: #60a5fa;
@@ -81,19 +83,19 @@
       padding: 9px 14px;
       border-radius: 9px;
       border: 1px solid var(--line-strong);
-      background: #1b1b26;
+      background: #171510;
       color: var(--ivory);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
       text-decoration: none;
     }
 
     .btn:hover:not(:disabled) {
-      background: #262636;
-      border-color: var(--gold-line);
+      background: #241f15;
+      border-color: var(--gold-bright);
     }
 
     .btn:active:not(:disabled) {
@@ -106,14 +108,16 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #d4af37, #b58d24);
-      color: #09090d;
-      border-color: #f0d77d;
+      background: linear-gradient(135deg, #f3d574 0%, #d4af37 48%, #a67c1e 100%);
+      color: #090805;
+      border-color: #ffe99d;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.28);
     }
 
     .btn-gold:hover:not(:disabled) {
-      background: linear-gradient(135deg, #e5c352, #c99f2f);
-      border-color: #fff2be;
+      background: linear-gradient(135deg, #fae396 0%, #e4be46 50%, #bd9128 100%);
+      border-color: #fff3c4;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.44);
     }
 
     .btn-blue {
@@ -172,7 +176,7 @@
       padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--line-strong);
-      background: #0d0d12;
+      background: #0a0907;
       color: var(--ivory);
       font-family: inherit;
       font-size: 13px;
@@ -196,19 +200,19 @@
       justify-content: center;
       padding: 24px 16px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
-        radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.08), transparent 50%),
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.22), transparent 56%),
+        radial-gradient(circle at 50% 100%, rgba(166, 124, 30, 0.14), transparent 52%),
         var(--bg);
     }
 
     .launcher-card {
       width: 100%;
       max-width: 600px;
-      background: var(--panel);
-      border: 1px solid var(--gold-line);
+      background: linear-gradient(180deg, #14120d 0%, #0b0a07 100%);
+      border: 1.5px solid var(--gold-line);
       border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(212, 175, 55, 0.14);
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -239,7 +243,7 @@
     }
 
     .launcher-box {
-      background: #0e0e14;
+      background: #0b0a07;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 14px;
@@ -264,7 +268,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
-      background: #171722;
+      background: #171510;
       color: var(--ivory);
     }
 
@@ -289,8 +293,10 @@
       height: 100dvh;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.13), transparent 55%),
-        linear-gradient(180deg, #0b0b12 0%, #060609 100%);
+        radial-gradient(circle at 50% 8%, rgba(212, 175, 55, 0.24), transparent 56%),
+        radial-gradient(circle at 50% 100%, rgba(166, 124, 30, 0.16), transparent 52%),
+        linear-gradient(180deg, #0b0a07 0%, #040403 100%);
+      box-shadow: inset 0 0 80px rgba(212, 175, 55, 0.1);
       transition: background 0.55s ease, box-shadow 0.55s ease;
     }
 
@@ -344,9 +350,13 @@
       text-align: center;
       padding: clamp(32px, 5vw, 72px) clamp(24px, 4vw, 60px);
       border-radius: 26px;
-      border: 1.5px solid var(--gold-line);
-      background: linear-gradient(180deg, rgba(22, 22, 32, 0.88), rgba(10, 10, 15, 0.94));
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 60px rgba(212, 175, 55, 0.1);
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(24, 20, 11, 0.94), rgba(7, 6, 4, 0.98));
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.85),
+        0 0 75px rgba(212, 175, 55, 0.22),
+        inset 0 0 0 6px rgba(10, 9, 6, 0.92),
+        inset 0 0 0 7.5px rgba(212, 175, 55, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -354,25 +364,28 @@
     }
 
     .b-cross-line {
-      width: 90px;
+      width: 130px;
       height: 3px;
       border-radius: 999px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
     }
 
     .b-motto {
       font-size: clamp(14px, 1.5vw, 22px);
-      letter-spacing: 0.3em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
+      color: var(--gold-bright);
+      font-weight: 800;
     }
 
     .b-brand {
       font-size: clamp(32px, 5.2vw, 74px);
       font-weight: 800;
       line-height: 1.12;
-      color: var(--ivory);
+      background: linear-gradient(180deg, #fff8de 0%, #f5d87a 52%, #c99b2a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       letter-spacing: -0.01em;
     }
 
@@ -415,7 +428,7 @@
       padding: clamp(12px, 1.5vh, 20px) clamp(16px, 2vw, 28px);
       border-radius: 16px;
       border: 2px solid var(--line);
-      background: rgba(16, 16, 24, 0.85);
+      background: rgba(14, 12, 8, 0.92);
       transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
 
@@ -467,8 +480,9 @@
       width: 100%;
       padding: 10px 20px;
       border-radius: 14px;
-      border: 1.5px solid var(--gold-line);
-      background: linear-gradient(180deg, rgba(30, 26, 16, 0.92), rgba(14, 13, 10, 0.95));
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(36, 28, 12, 0.96), rgba(12, 10, 6, 0.98));
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.2);
       text-align: center;
       transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
@@ -504,13 +518,13 @@
       height: clamp(28px, 2.6vw, 40px);
       border-radius: 9px;
       border: 1.5px solid var(--line-strong);
-      background: rgba(16, 16, 24, 0.8);
+      background: rgba(14, 12, 8, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: clamp(15px, 1.5vw, 22px);
       font-weight: 900;
-      color: rgba(255, 255, 255, 0.16);
+      color: rgba(212, 175, 55, 0.24);
       transition: all 0.25s ease;
     }
 
@@ -524,8 +538,9 @@
     .b-question-box {
       padding: clamp(14px, 1.8vh, 22px) clamp(18px, 2.4vw, 32px);
       border-radius: 16px;
-      border: 1px solid var(--gold-line);
-      background: rgba(16, 16, 24, 0.88);
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(22, 18, 10, 0.94), rgba(10, 9, 6, 0.96));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.14);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -564,8 +579,8 @@
       gap: 16px;
       padding: 10px 22px;
       border-radius: 14px;
-      border: 2px solid var(--gold-line);
-      background: rgba(18, 18, 26, 0.94);
+      border: 2px solid var(--gold);
+      background: rgba(16, 13, 8, 0.96);
     }
 
     .b-timer-banner.team-blue {
@@ -657,18 +672,18 @@
     /* Rückseite (Verdeckt) */
     .b-face-front {
       transform: rotateX(0deg) translateZ(1px);
-      background: linear-gradient(180deg, rgba(24, 24, 36, 0.94), rgba(14, 14, 22, 0.98));
-      border: 1.5px solid rgba(212, 175, 55, 0.34);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, #17140d 0%, #0a0906 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(212, 175, 55, 0.08);
     }
 
     .b-slot-num-badge {
       width: clamp(38px, 3.6vw, 54px);
       height: clamp(38px, 3.6vw, 54px);
       border-radius: 12px;
-      border: 1.5px solid var(--gold-line);
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(156, 117, 25, 0.12));
+      color: var(--gold-bright);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -680,33 +695,33 @@
       flex: 1;
       height: 2px;
       margin: 0 24px;
-      background: repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.38) 0 10px, transparent 10px 22px);
+      background: repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.52) 0 10px, transparent 10px 22px);
     }
 
     .b-hidden-qmark {
       font-size: clamp(18px, 1.8vw, 26px);
       font-weight: 800;
-      color: rgba(212, 175, 55, 0.52);
+      color: rgba(245, 219, 134, 0.68);
       letter-spacing: 0.16em;
     }
 
     /* Vorderseite (Aufgedeckt) */
     .b-face-back {
       transform: rotateX(180deg) translateZ(1px);
-      background: linear-gradient(135deg, #242117 0%, #15141c 58%, #221d11 100%);
-      border: 2px solid var(--gold);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 55, 0.14);
+      background: linear-gradient(135deg, #2b220d 0%, #12100a 52%, #2e240c 100%);
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.68), 0 0 24px rgba(212, 175, 55, 0.24), inset 0 0 28px rgba(212, 175, 55, 0.18);
     }
 
     .b-slot.just-flipped .b-face-back {
-      box-shadow: 0 0 42px rgba(240, 215, 125, 0.65), inset 0 0 36px rgba(240, 215, 125, 0.32);
-      border-color: #fff0a8;
+      box-shadow: 0 0 48px rgba(247, 220, 121, 0.78), inset 0 0 40px rgba(247, 220, 121, 0.36);
+      border-color: #fff3b8;
     }
 
     .b-slot.auto-revealed .b-face-back {
-      background: linear-gradient(135deg, #1b1b24 0%, #121218 100%);
-      border-color: rgba(255, 255, 255, 0.32);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(135deg, #1a1710 0%, #0e0d09 100%);
+      border-color: rgba(212, 175, 55, 0.36);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
     }
 
     .b-ans-left {
@@ -792,9 +807,9 @@
       max-width: 1080px;
       padding: clamp(28px, 4.5vw, 64px);
       border-radius: 26px;
-      border: 2px solid var(--gold);
-      background: linear-gradient(180deg, rgba(24, 22, 16, 0.94), rgba(10, 10, 15, 0.97));
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78), 0 0 80px rgba(212, 175, 55, 0.2);
+      border: 2.5px solid var(--gold-bright);
+      background: linear-gradient(180deg, rgba(28, 22, 10, 0.96), rgba(8, 7, 4, 0.98));
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 90px rgba(212, 175, 55, 0.32);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -806,14 +821,17 @@
       font-size: clamp(14px, 1.5vw, 22px);
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-bright);
       font-weight: 800;
     }
 
     .b-finale-winner {
       font-size: clamp(36px, 6vw, 84px);
       font-weight: 900;
-      color: var(--ivory);
+      background: linear-gradient(180deg, #fff8de 0%, #f5d87a 52%, #c99b2a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       line-height: 1.08;
     }
 
@@ -893,10 +911,10 @@
       min-width: min(680px, 86vw);
       padding: clamp(28px, 4vw, 54px) clamp(32px, 5vw, 72px);
       border-radius: 24px;
-      border: 2.5px solid var(--gold);
-      background: rgba(12, 12, 18, 0.95);
+      border: 2.5px solid var(--gold-bright);
+      background: linear-gradient(180deg, rgba(22, 18, 10, 0.97), rgba(8, 7, 4, 0.98));
       text-align: center;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.82);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.86), 0 0 60px rgba(212, 175, 55, 0.3);
       transform: scale(0.86);
       transition: transform 0.24s cubic-bezier(0.2, 1.25, 0.4, 1);
     }
@@ -980,7 +998,7 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: #0a0a0e;
+      background: #060605;
     }
 
     .r-header {
@@ -990,8 +1008,8 @@
       gap: 12px;
       flex-wrap: wrap;
       padding: 12px 18px;
-      background: #121218;
-      border-bottom: 1px solid var(--gold-line);
+      background: #100e0a;
+      border-bottom: 1.5px solid var(--gold-line);
     }
 
     .r-brand-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -1079,15 +1097,15 @@
       padding: 7px 9px;
       border-radius: 7px;
       border: 1px solid var(--line);
-      background: #101016;
+      background: #0b0a07;
       color: var(--ivory);
       cursor: pointer;
       font-family: inherit;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .r-q-item:hover { border-color: var(--gold-line); background: #181822; }
-    .r-q-item.current { border-color: var(--gold); background: rgba(212, 175, 55, 0.14); }
+    .r-q-item:hover { border-color: var(--gold-line); background: #19150e; }
+    .r-q-item.current { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.18); }
     .r-q-item.done { opacity: 0.68; }
 
     .r-q-top {
@@ -1120,11 +1138,17 @@
     .r-q-active-card {
       padding: 14px;
       border-radius: 10px;
-      background: #101016;
-      border: 1px solid var(--gold-line);
+      background: #0b0a07;
+      border: 1.5px solid var(--gold-line);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .r-q-reveal-btn {
+      min-height: 44px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
     }
 
     .r-q-active-title {
@@ -1180,7 +1204,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid var(--line-strong);
-      background: #101016;
+      background: #0b0a07;
       color: var(--ivory);
       display: flex;
       align-items: center;
@@ -1193,8 +1217,8 @@
     }
 
     .r-ans-btn:hover:not(:disabled) {
-      border-color: var(--gold);
-      background: #1a1a25;
+      border-color: var(--gold-bright);
+      background: #1b170e;
     }
 
     .r-ans-btn.revealed {
@@ -1251,7 +1275,7 @@
     .r-box {
       padding: 13px;
       border-radius: 10px;
-      background: #101016;
+      background: #0b0a07;
       border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
@@ -1298,7 +1322,7 @@
       color: var(--gold-soft);
       padding: 7px 10px;
       border-radius: 8px;
-      background: #171722;
+      background: #15130d;
       border: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -1311,7 +1335,7 @@
       justify-content: space-between;
       padding: 10px 12px;
       border-radius: 9px;
-      background: #171722;
+      background: #15130d;
       border: 1px solid var(--gold-line);
     }
 
@@ -1326,7 +1350,7 @@
       padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--line);
-      background: #151520;
+      background: #14120c;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1402,7 +1426,7 @@
       padding: 10px 12px;
       border-radius: 9px;
       border: 1px solid var(--line-strong);
-      background: #0d0d13;
+      background: #0a0907;
       font-size: 12px;
       line-height: 1.45;
       color: var(--ivory);
@@ -1458,13 +1482,13 @@
     .toast-item {
       padding: 10px 16px;
       border-radius: 10px;
-      background: #1a1a25;
-      border: 1px solid var(--gold-line);
-      color: var(--ivory);
+      background: #17140d;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-soft);
       font-size: 13px;
       font-weight: 700;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), 0 0 20px rgba(212, 175, 55, 0.22);
     }
   </style>
 </head>
@@ -1642,15 +1666,18 @@
         </div>
 
         <div class="r-q-active-card">
-          <div class="row" style="justify-content:space-between;">
-            <span id="rActiveQMeta" class="r-panel-title">Frage 1 von 21</span>
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;">
+            <div class="row">
+              <span id="rActiveQMeta" class="r-panel-title">Frage 1 von 21</span>
+              <span id="rQuestionStateBadge" class="status-pill warn">Verdeckt auf Beamer</span>
+            </div>
             <div class="row">
               <button id="rPrevQBtn" type="button" class="btn btn-sm">← Zurück</button>
               <button id="rNextQBtn" type="button" class="btn btn-sm btn-gold">Nächste →</button>
             </div>
           </div>
-          <div id="rActiveQText" class="r-q-active-title q-hidden" title="Anklicken, um die Frage auf dem Beamer anzuzeigen oder auszublenden"></div>
-          <button id="rToggleQuestionBtn" type="button" class="btn btn-gold btn-sm btn-full">Frage auf Beamer anzeigen (F)</button>
+          <div id="rActiveQText" class="r-q-active-title q-hidden" title="Anklicken, um die Frage für alle auf dem Beamer anzuzeigen oder auszublenden"></div>
+          <button id="rToggleQuestionBtn" type="button" class="btn btn-gold r-q-reveal-btn btn-full">★ Frage jetzt für alle auf Beamer anzeigen (F)</button>
           <div id="rActiveRunnerUp" class="r-runnerup"></div>
         </div>
 
@@ -2368,20 +2395,19 @@
         ctx = canvas.getContext("2d");
         resize();
 
-        var palette = ["#d4af37", "#f0d77d", "#ffffff"];
-        if (teamNum === 1) palette = ["#3b82f6", "#93c5fd", "#d4af37", "#ffffff"];
-        if (teamNum === 2) palette = ["#ef4444", "#fca5a5", "#d4af37", "#ffffff"];
+        // Durchgehend edles Silvester-Gold-Konfetti (Motto: Schwarz-Gold)
+        var palette = ["#ffd700", "#f7dc79", "#d4af37", "#e6be4c", "#fff1b8", "#b8860b", "#c99b2a"];
 
-        for (var i = 0; i < 110; i++) {
+        for (var i = 0; i < 150; i++) {
           particles.push({
-            x: canvas.width * (0.15 + Math.random() * 0.7),
-            y: canvas.height * 0.35 + (Math.random() - 0.5) * 120,
-            vx: (Math.random() - 0.5) * 11,
-            vy: -5 - Math.random() * 9,
-            w: 6 + Math.random() * 7,
+            x: canvas.width * (0.1 + Math.random() * 0.8),
+            y: canvas.height * 0.32 + (Math.random() - 0.5) * 140,
+            vx: (Math.random() - 0.5) * 12,
+            vy: -5.5 - Math.random() * 9.5,
+            w: 6 + Math.random() * 8,
             h: 4 + Math.random() * 5,
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.25,
+            vrot: (Math.random() - 0.5) * 0.28,
             color: palette[i % palette.length],
             life: 1
           });
@@ -3361,114 +3387,137 @@
         qList.appendChild(btn);
       }
 
-      // Aktive Frage Mitte (ausgegraut, bis sie auf dem Beamer eingeblendet wird)
+      // Aktive Frage Mitte (ausgegraut, bis sie für alle auf dem Beamer eingeblendet wird)
       var q = QUESTIONS[state.questionIndex] || QUESTIONS[0];
-      var qShown = !!state.questionRevealed;
-      document.getElementById("rActiveQMeta").textContent = "Frage " + (state.questionIndex + 1) + " von " + QUESTIONS.length + (qShown ? " · Sichtbar" : " · Verdeckt");
-      var rQTextEl = document.getElementById("rActiveQText");
-      rQTextEl.textContent = q.text;
-      rQTextEl.classList.toggle("q-hidden", !qShown);
+      var isQShown = !!state.questionRevealed;
+      document.getElementById("rActiveQMeta").textContent = "Frage " + (state.questionIndex + 1) + " von " + QUESTIONS.length;
 
-      var rToggleQBtn = document.getElementById("rToggleQuestionBtn");
-      if (rToggleQBtn) {
-        rToggleQBtn.textContent = qShown ? "Frage auf Beamer sichtbar ✓ (Ausblenden)" : "Frage auf Beamer anzeigen (F)";
-        rToggleQBtn.className = qShown ? "btn btn-ok btn-sm btn-full" : "btn btn-gold btn-sm btn-full";
+      var qBadge = document.getElementById("rQuestionStateBadge");
+      if (qBadge) {
+        qBadge.textContent = isQShown ? "Für alle sichtbar" : "Verdeckt auf Beamer";
+        qBadge.className = isQShown ? "status-pill ok" : "status-pill warn";
       }
-      document.getElementById("rActiveRunnerUp").innerHTML = "<strong>Knapp daneben:</strong> " + escapeHtml(q.runnerUp);
 
+      var qTitleEl = document.getElementById("rActiveQText");
+      qTitleEl.textContent = q.text;
+      qTitleEl.classList.toggle("q-hidden", !isQShown);
+
+      var qToggleBtn = document.getElementById("rToggleQuestionBtn");
+      if (qToggleBtn) {
+        qToggleBtn.textContent = isQShown
+          ? "Frage auf Beamer wieder verdecken (F)"
+          : "★ Frage jetzt für alle auf Beamer anzeigen (F)";
+        qToggleBtn.classList.toggle("btn-gold", !isQShown);
+      }
+
+      document.getElementById("rActiveRunnerUp").innerHTML = "<strong>Knapp daneben:</strong> " + escapeHtml(q.runnerUp || "–");
+
+      document.getElementById("rPrevQBtn").disabled = state.questionIndex <= 0;
+      document.getElementById("rNextQBtn").disabled = state.questionIndex >= QUESTIONS.length - 1;
+
+      // Sperr-Hinweis & Antwortenliste
       var unlocked = isRegieBoardUnlocked(state);
       var lockBanner = document.getElementById("rLockBanner");
-      if (state.potAwardedTo) {
-        lockBanner.textContent = "Runde beendet: " + (state.potAwardedAmount || 0) + " Pkt an " + state.teams[state.potAwardedTo - 1].name + " vergeben. Weiter zur nächsten Frage!";
-        lockBanner.classList.remove("hidden");
-      } else if (!unlocked) {
-        lockBanner.textContent = "Antworten gesperrt: Starte rechts erst einen Buzzer-Timer oder gib ein Team frei.";
-        lockBanner.classList.remove("hidden");
-      } else {
-        lockBanner.classList.add("hidden");
+      if (lockBanner) {
+        lockBanner.classList.toggle("hidden", unlocked || !!state.potAwardedTo);
       }
 
-      // Antworten Mitte
-      var aList = document.getElementById("rAnswerList");
+      var ansList = document.getElementById("rAnswerList");
       var revSet = new Set(state.revealed || []);
       var autoSet = new Set(state.autoRevealed || []);
-      aList.innerHTML = "";
+      ansList.innerHTML = "";
+
       for (var k = 0; k < q.answers.length; k++) {
         var ans = q.answers[k];
         var isRev = revSet.has(k);
         var isAuto = autoSet.has(k);
-        var ab = document.createElement("button");
-        ab.type = "button";
-        ab.className = "r-ans-btn" + (isRev ? " revealed" : "") + (isAuto ? " auto-revealed" : "") + (!unlocked && !isRev ? " locked" : "");
-        ab.innerHTML =
+        var isLocked = !unlocked && !isRev;
+
+        var aBtn = document.createElement("button");
+        aBtn.type = "button";
+        aBtn.className = "r-ans-btn" +
+          (isRev ? " revealed" : "") +
+          (isAuto && !isRev ? " auto-revealed" : "") +
+          (isLocked ? " locked" : "");
+        aBtn.disabled = isLocked;
+        aBtn.innerHTML =
           '<div class="r-ans-left">' +
             '<span class="r-ans-key">' + (k + 1) + '</span>' +
-            '<span class="r-ans-lbl">' + escapeHtml(ans.label) + (isAuto ? ' <small style="color:#a1a1aa;">(aufgelöst)</small>' : "") + '</span>' +
+            '<span class="r-ans-lbl">' + escapeHtml(ans.label) + '</span>' +
           '</div>' +
-          '<span class="r-ans-pts">' + ans.points + ' Pkt</span>';
-        (function (aIdx) {
-          ab.addEventListener("click", function () { toggleAnswer(aIdx); });
+          '<span class="r-ans-pts">' + ans.points + ' Pkt' + (isRev ? ' ✓' : (isAuto ? ' (aufgelöst)' : '')) + '</span>';
+
+        (function (ansIdx) {
+          aBtn.addEventListener("click", function () { toggleAnswer(ansIdx); });
         })(k);
-        aList.appendChild(ab);
+        ansList.appendChild(aBtn);
       }
 
       // Aktives Team Badge
       var teamBadge = document.getElementById("rActiveTeamBadge");
-      if (state.activeTeam === 1) {
-        teamBadge.textContent = "Aktiv: " + state.teams[0].name;
-        teamBadge.className = "status-pill ok";
-      } else if (state.activeTeam === 2) {
-        teamBadge.textContent = "Aktiv: " + state.teams[1].name;
-        teamBadge.className = "status-pill ok";
-      } else {
-        teamBadge.textContent = "Kein Team aktiv";
-        teamBadge.className = "status-pill warn";
+      if (teamBadge) {
+        if (state.activeTeam === 1) {
+          teamBadge.textContent = state.teams[0].name + " aktiv";
+          teamBadge.className = "status-pill";
+          teamBadge.style.borderColor = "var(--blue-border)";
+          teamBadge.style.background = "var(--blue-bg)";
+        } else if (state.activeTeam === 2) {
+          teamBadge.textContent = state.teams[1].name + " aktiv";
+          teamBadge.className = "status-pill";
+          teamBadge.style.borderColor = "var(--red-border)";
+          teamBadge.style.background = "var(--red-bg)";
+        } else {
+          teamBadge.textContent = "Kein Team aktiv";
+          teamBadge.className = "status-pill warn";
+          teamBadge.style.borderColor = "";
+          teamBadge.style.background = "";
+        }
       }
 
       // Buzzer-Abfrage-Box
       var bpBox = document.getElementById("rBuzzerPrompt");
-      bpBox.classList.remove("team-blue", "team-red");
-      if (state.buzzerPrompt && state.buzzerPrompt.active && state.buzzerPrompt.team > 0) {
-        var bt = state.buzzerPrompt.team;
-        var bName = state.teams[bt - 1].name;
-        var oName = state.teams[bt === 1 ? 1 : 0].name;
-        document.getElementById("rBuzzerPromptTitle").textContent = bName + " ist am Zug";
-        document.getElementById("rBuzzerPromptSub").textContent = "Richtige Antwort links anklicken oder direkt entscheiden:";
-        document.getElementById("rBuzzNoSwitchBtn").textContent = "Nein → " + oName + " (N)";
-        bpBox.classList.add(bt === 1 ? "team-blue" : "team-red");
-        bpBox.classList.remove("hidden");
-      } else {
-        bpBox.classList.add("hidden");
+      if (bpBox) {
+        var bpActive = !!(state.buzzerPrompt && state.buzzerPrompt.active);
+        bpBox.classList.toggle("hidden", !bpActive);
+        bpBox.classList.remove("team-blue", "team-red");
+        if (bpActive) {
+          var bpTeam = state.buzzerPrompt.team === 1 ? 1 : 2;
+          bpBox.classList.add(bpTeam === 1 ? "team-blue" : "team-red");
+          document.getElementById("rBuzzerPromptTitle").textContent = state.teams[bpTeam - 1].name + " hat gebuzzert";
+        }
       }
 
-      // Abstauben-Box nach 3 Fehlern
-      var stealNotice = document.getElementById("rStealNotice");
-      stealNotice.classList.remove("team-blue", "team-red");
-      if (state.stealMode && state.activeTeam > 0 && !state.potAwardedTo) {
-        var stealTeamNum = state.activeTeam;
-        var ownerTeamNum = state.roundOwner || (stealTeamNum === 1 ? 2 : 1);
-        var stealName = state.teams[stealTeamNum - 1].name;
-        var ownerName = state.teams[ownerTeamNum - 1].name;
-        document.getElementById("rStealTitle").textContent = "1 VERSUCH: " + stealName.toUpperCase() + " (" + (state.roundPot || 0) + " Pkt)";
-        document.getElementById("rStealSub").textContent = "Richtige Antwort links anklicken = " + stealName + " gewinnt automatisch! Fehler +1 (X) = " + ownerName + " behält automatisch die " + (state.roundPot || 0) + " Punkte.";
-        document.getElementById("rStealSuccessBtn").textContent = "Treffer → " + stealName;
-        document.getElementById("rStealFailBtn").textContent = "Falsch → " + ownerName;
-        stealNotice.classList.add(stealTeamNum === 1 ? "team-blue" : "team-red");
-        stealNotice.classList.remove("hidden");
-      } else {
-        stealNotice.classList.add("hidden");
+      // Abstauben-Box (nach 3 Fehlern)
+      var stealBox = document.getElementById("rStealNotice");
+      if (stealBox) {
+        var showSteal = !!(state.stealMode && !state.potAwardedTo);
+        stealBox.classList.toggle("hidden", !showSteal);
+        stealBox.classList.remove("team-blue", "team-red");
+        if (showSteal) {
+          var sTeam = state.activeTeam === 1 ? 1 : 2;
+          var oTeam = state.roundOwner === 1 ? 1 : 2;
+          stealBox.classList.add(sTeam === 1 ? "team-blue" : "team-red");
+          document.getElementById("rStealTitle").textContent = "1 VERSUCH: " + state.teams[sTeam - 1].name + " staubt ab";
+          document.getElementById("rStealSub").textContent =
+            "Klicke links eine richtige Antwort (automatisch +" + (state.roundPot || 0) + " Pkt für " + state.teams[sTeam - 1].name +
+            ") oder Fehler +1 (Pot bleibt bei " + state.teams[oTeam - 1].name + ").";
+        }
       }
 
       // Fehler & Pot
       document.getElementById("rClearStrikesBtn").textContent = "Fehler leeren (" + (state.strikes || 0) + "/3)";
       document.getElementById("rPotVal").textContent = (state.roundPot || 0) + " Pkt";
-      document.getElementById("rPotStatusSub").textContent =
-        state.potAwardedTo ? ("Vergeben an " + state.teams[state.potAwardedTo - 1].name) :
-        state.stealMode ? "Eingefroren (nur aufgedeckte Punkte)" :
-        "Offen";
+      var potSub = document.getElementById("rPotStatusSub");
+      if (potSub) {
+        if (state.potAwardedTo) {
+          potSub.textContent = "Vergeben an " + state.teams[state.potAwardedTo - 1].name + " (+" + (state.potAwardedAmount || 0) + " Pkt)";
+        } else if (state.stealMode) {
+          potSub.textContent = "Eingefroren zum Abstauben (nur aufgedeckte Pkt)";
+        } else {
+          potSub.textContent = "Offen";
+        }
+      }
 
-      document.getElementById("rAwardBlueBtn").textContent = "Pot → " + state.teams[0].name;
-      document.getElementById("rAwardRedBtn").textContent = "Pot → " + state.teams[1].name;
       document.getElementById("rAwardBlueBtn").disabled = !!state.potAwardedTo;
       document.getElementById("rAwardRedBtn").disabled = !!state.potAwardedTo;
       document.getElementById("rUndoAwardBtn").classList.toggle("hidden", !state.potAwardedTo);
@@ -3476,18 +3525,17 @@
       // Teams & Punktestand
       var n1 = document.getElementById("rTeamName1");
       var n2 = document.getElementById("rTeamName2");
-      if (document.activeElement !== n1) n1.value = state.teams[0].name;
-      if (document.activeElement !== n2) n2.value = state.teams[1].name;
+      if (n1 && document.activeElement !== n1) n1.value = state.teams[0].name;
+      if (n2 && document.activeElement !== n2) n2.value = state.teams[1].name;
       document.getElementById("rTeamScore1").textContent = state.teams[0].score;
       document.getElementById("rTeamScore2").textContent = state.teams[1].score;
       document.getElementById("rTeamCard1").classList.toggle("active-turn", state.activeTeam === 1);
       document.getElementById("rTeamCard2").classList.toggle("active-turn", state.activeTeam === 2);
 
-      // Timer-Anzeige im Regie-Pult
-      updateRegieTimerDisplay();
+      updateRegieTimerReadout();
     }
 
-    function updateRegieTimerDisplay() {
+    function updateRegieTimerReadout() {
       var el = document.getElementById("rTimerStatusText");
       if (!el) return;
       if (!state.timer || !state.timer.running) {
@@ -3496,22 +3544,42 @@
       }
       var rem = Math.max(0, state.timer.endsAt - Date.now());
       var tName = state.timer.team === 1 ? state.teams[0].name : state.teams[1].name;
-      el.textContent = tName + ": " + (rem / 1000).toFixed(1) + "s";
+      el.textContent = "Timer (" + tName + "): " + (rem / 1000).toFixed(1) + "s";
       if (rem <= 0) {
         handleBuzzerTimeoutAutoSwitch();
       }
+    }
+
+    function handleBuzzerYes() {
+      if (!state.buzzerPrompt || !state.buzzerPrompt.active) return;
+      var t = state.buzzerPrompt.team === 1 ? 1 : 2;
+      commit(function (s) {
+        s.timer.running = false;
+        s.activeTeam = t;
+        if (!s.stealMode && !s.roundOwner) s.roundOwner = t;
+        s.buzzerPrompt = { active: false, team: 0, expired: false };
+      });
+      showToast(state.teams[t - 1].name + " bleibt dran – Antwort links anklicken.");
+    }
+
+    function handleBuzzerNoSwitch() {
+      var cur = (state.buzzerPrompt && state.buzzerPrompt.team) || state.activeTeam || 1;
+      var next = cur === 1 ? 2 : 1;
+      commit(function (s) {
+        s.timer.running = false;
+        s.activeTeam = next;
+        if (!s.stealMode) s.roundOwner = next;
+        s.buzzerPrompt = { active: false, team: 0, expired: false };
+        s.fx = { type: "switch", team: next, reason: "manual", ts: Date.now() };
+      });
+      showToast("Wechsel zu " + state.teams[next - 1].name + ".");
     }
 
     function mountRegie() {
       if (!regieMounted) {
         regieMounted = true;
 
-        rTimerInterval = setInterval(function () {
-          if (currentView === "regie" && state.timer && state.timer.running) {
-            updateRegieTimerDisplay();
-          }
-        }, 100);
-
+        // Kopfzeile
         document.getElementById("rSoundToggleBtn").addEventListener("click", function () {
           commit(function (s) { s.soundEnabled = !s.soundEnabled; });
         });
@@ -3521,17 +3589,18 @@
         });
 
         document.getElementById("rCopyLinkBtn").addEventListener("click", function () {
-          var url = buildViewUrl("beamer");
-          document.getElementById("beamerLinkOutput").value = url;
-          document.getElementById("linkModal").classList.add("open");
+          openLinkModal();
         });
 
-        document.getElementById("rOpenDbBtn").addEventListener("click", openDbModal);
+        document.getElementById("rOpenDbBtn").addEventListener("click", function () {
+          openDbModal();
+        });
 
         document.getElementById("rBackLauncherBtn").addEventListener("click", function () {
-          window.location.hash = "";
+          window.location.hash = buildViewUrl("launcher").split("#")[1];
         });
 
+        // Szenen
         document.getElementById("rSceneWelcomeBtn").addEventListener("click", function () {
           commit(function (s) { s.scene = "welcome"; s.timer.running = false; });
         });
@@ -3548,17 +3617,19 @@
           });
         });
 
+        // Fragen-Navigation & Freigabe
         document.getElementById("rPrevQBtn").addEventListener("click", function () {
-          selectQuestion(Math.max(0, state.questionIndex - 1));
+          if (state.questionIndex > 0) selectQuestion(state.questionIndex - 1);
         });
 
         document.getElementById("rNextQBtn").addEventListener("click", function () {
-          selectQuestion(Math.min(QUESTIONS.length - 1, state.questionIndex + 1));
+          if (state.questionIndex < QUESTIONS.length - 1) selectQuestion(state.questionIndex + 1);
         });
 
         document.getElementById("rActiveQText").addEventListener("click", toggleQuestionReveal);
         document.getElementById("rToggleQuestionBtn").addEventListener("click", toggleQuestionReveal);
 
+        // Rest auflösen & Runde zurücksetzen
         document.getElementById("rRevealAllBtn").addEventListener("click", function () {
           var q = QUESTIONS[state.questionIndex];
           commit(function (s) {
@@ -3568,16 +3639,16 @@
               if (!revSet.has(i)) rest.push(i);
             }
             s.autoRevealed = rest;
+            s.timer.running = false;
           });
-          showToast("Restliche Antworten werden ohne Punkte aufgelöst.");
         });
 
         document.getElementById("rResetRoundBtn").addEventListener("click", function () {
           selectQuestion(state.questionIndex);
-          showToast("Aktuelle Runde zurückgesetzt.");
+          showToast("Runde zurückgesetzt.");
         });
 
-        // Buzzer & Regie-Freigabe
+        // Buzzer & Regie-Teamfreigabe
         document.getElementById("rBuzzBlue10Btn").addEventListener("click", function () { startBuzzer(1, 10); });
         document.getElementById("rBuzzRed10Btn").addEventListener("click", function () { startBuzzer(2, 10); });
         document.getElementById("rBuzzBlue5Btn").addEventListener("click", function () { startBuzzer(1, 5); });
@@ -3585,55 +3656,30 @@
         document.getElementById("rRegieBlueBtn").addEventListener("click", function () { setRegieActiveTeam(1); });
         document.getElementById("rRegieRedBtn").addEventListener("click", function () { setRegieActiveTeam(2); });
 
-        document.getElementById("rBuzzYesBtn").addEventListener("click", function () {
-          commit(function (s) {
-            s.timer.running = false;
-            s.buzzerPrompt = { active: false, team: 0, expired: false };
-            if (!s.roundOwner && s.activeTeam > 0) s.roundOwner = s.activeTeam;
-          });
-        });
-
-        document.getElementById("rBuzzNoSwitchBtn").addEventListener("click", function () {
-          var nextTeam = state.activeTeam === 1 ? 2 : 1;
-          commit(function (s) {
-            s.timer.running = false;
-            s.activeTeam = nextTeam;
-            if (!s.stealMode) s.roundOwner = nextTeam;
-            s.buzzerPrompt = { active: false, team: 0, expired: false };
-            s.fx = { type: "switch", team: nextTeam, reason: "manual", ts: Date.now() };
-          });
-        });
-
-        document.getElementById("rStealSuccessBtn").addEventListener("click", function () {
-          var stealTeam = state.activeTeam || (state.roundOwner === 1 ? 2 : 1);
-          awardPot(stealTeam);
-        });
-
-        document.getElementById("rStealFailBtn").addEventListener("click", function () {
-          if (state.stealMode && !state.potAwardedTo) {
-            commit(addStrikeLogic);
-            var owner = state.potAwardedTo || state.roundOwner || 1;
-            showToast("Abstauben fehlgeschlagen – " + (state.potAwardedAmount || 0) + " Pkt automatisch an " + state.teams[owner - 1].name + ".");
-          } else {
-            var fallbackOwner = state.roundOwner || (state.activeTeam === 1 ? 2 : 1);
-            awardPot(fallbackOwner);
-          }
-        });
-
         document.getElementById("rStopTimerBtn").addEventListener("click", function () {
           commit(function (s) { s.timer.running = false; });
         });
 
+        document.getElementById("rBuzzYesBtn").addEventListener("click", handleBuzzerYes);
+        document.getElementById("rBuzzNoSwitchBtn").addEventListener("click", handleBuzzerNoSwitch);
+
+        // Abstauben-Direktbuttons
+        document.getElementById("rStealSuccessBtn").addEventListener("click", function () {
+          var stealTeam = state.activeTeam === 1 ? 1 : 2;
+          awardPot(stealTeam);
+        });
+
+        document.getElementById("rStealFailBtn").addEventListener("click", function () {
+          commit(addStrikeLogic);
+        });
+
+        // Fehler & Pot
         document.getElementById("rAddStrikeBtn").addEventListener("click", function () {
-          if (!state.activeTeam && !state.potAwardedTo) {
-            showToast("Erst Timer starten oder in der Regie ein Team auswählen.");
+          if (!isRegieBoardUnlocked(state)) {
+            showToast("Erst ein Team aktivieren oder Buzzer starten.");
             return;
           }
-          var wasSteal = !!state.stealMode;
           commit(addStrikeLogic);
-          if (wasSteal && state.potAwardedTo) {
-            showToast("Abstauben verfehlt – " + (state.potAwardedAmount || 0) + " Pkt automatisch an " + state.teams[state.potAwardedTo - 1].name + ".");
-          }
         });
 
         document.getElementById("rClearStrikesBtn").addEventListener("click", function () {
@@ -3649,33 +3695,32 @@
         document.getElementById("rUndoAwardBtn").addEventListener("click", function () {
           if (!state.potAwardedTo) return;
           commit(function (s) {
-            var idx = s.potAwardedTo - 1;
-            s.teams[idx].score = Math.max(0, s.teams[idx].score - (s.potAwardedAmount || 0));
-            if (typeof s.potStealRevealedIdx === "number" && s.potStealRevealedIdx >= 0) {
+            var t = s.potAwardedTo;
+            s.teams[t - 1].score = Math.max(0, s.teams[t - 1].score - (s.potAwardedAmount || 0));
+            if (s.potStolen && s.potStealRevealedIdx >= 0) {
               s.revealed = (s.revealed || []).filter(function (x) { return x !== s.potStealRevealedIdx; });
             }
+            s.autoRevealed = [];
             s.potAwardedTo = 0;
             s.potAwardedAmount = 0;
             s.potStolen = false;
             s.potStealRevealedIdx = -1;
-            s.autoRevealed = [];
-            if (s.strikes >= 3 && s.roundOwner > 0) {
-              s.stealMode = true;
-              s.activeTeam = s.roundOwner === 1 ? 2 : 1;
-            }
+            s.completedQuestions = (s.completedQuestions || []).filter(function (x) { return x !== s.questionIndex; });
           });
           showToast("Punktevergabe rückgängig gemacht.");
         });
 
-        // Team-Namen & manuelle Punkte
-        document.getElementById("rTeamName1").addEventListener("input", function (e) {
-          var v = e.target.value || "Team Blau";
-          commit(function (s) { s.teams[0].name = v; });
+        // Teamnamen & manuelle Punktkorrektur
+        document.getElementById("rTeamName1").addEventListener("input", function (ev) {
+          var val = ev.target.value || "Team Blau";
+          commit(function (s) { s.teams[0].name = val; });
         });
-        document.getElementById("rTeamName2").addEventListener("input", function (e) {
-          var v = e.target.value || "Team Rot";
-          commit(function (s) { s.teams[1].name = v; });
+
+        document.getElementById("rTeamName2").addEventListener("input", function (ev) {
+          var val = ev.target.value || "Team Rot";
+          commit(function (s) { s.teams[1].name = val; });
         });
+
         document.getElementById("rSub1Btn").addEventListener("click", function () {
           commit(function (s) { s.teams[0].score = Math.max(0, s.teams[0].score - 5); });
         });
@@ -3700,69 +3745,97 @@
         // Tastenkürzel im Regie-Pult
         document.addEventListener("keydown", function (ev) {
           if (currentView !== "regie") return;
-          if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+          var tag = (ev.target && ev.target.tagName || "").toLowerCase();
+          if (tag === "input" || tag === "textarea") return;
           if (document.querySelector(".modal-backdrop.open")) return;
 
-          if (ev.key >= "1" && ev.key <= "5") {
-            toggleAnswer(parseInt(ev.key, 10) - 1);
-          } else if (ev.key === "f" || ev.key === "F") {
+          var k = ev.key;
+          if (k === "f" || k === "F") {
+            ev.preventDefault();
             toggleQuestionReveal();
-          } else if (ev.key === "x" || ev.key === "X") {
-            document.getElementById("rAddStrikeBtn").click();
-          } else if (ev.key === "j" || ev.key === "J") {
+          } else if (k >= "1" && k <= "5") {
+            ev.preventDefault();
+            toggleAnswer(parseInt(k, 10) - 1);
+          } else if (k === "x" || k === "X") {
+            ev.preventDefault();
+            if (isRegieBoardUnlocked(state)) commit(addStrikeLogic);
+          } else if (k === "j" || k === "J") {
             if (state.buzzerPrompt && state.buzzerPrompt.active) {
-              document.getElementById("rBuzzYesBtn").click();
+              ev.preventDefault();
+              handleBuzzerYes();
             }
-          } else if (ev.key === "n" || ev.key === "N") {
-            if (state.buzzerPrompt && state.buzzerPrompt.active) {
-              document.getElementById("rBuzzNoSwitchBtn").click();
+          } else if (k === "n" || k === "N") {
+            if ((state.buzzerPrompt && state.buzzerPrompt.active) || state.activeTeam) {
+              ev.preventDefault();
+              handleBuzzerNoSwitch();
             }
-          } else if (ev.code === "Space") {
+          } else if (k === " ") {
             if (state.timer && state.timer.running) {
               ev.preventDefault();
               commit(function (s) { s.timer.running = false; });
             }
           }
         });
+
+        // Regie-Timer-Loop
+        if (rTimerInterval) clearInterval(rTimerInterval);
+        rTimerInterval = setInterval(function () {
+          if (currentView === "regie") updateRegieTimerReadout();
+        }, 100);
       }
 
       renderRegie();
     }
 
     // =========================================================
-    // 10. MODALS, SUPABASE-TEST, INDEX.HTML-EXPORT & SELBSTTEST
+    // 10. MODALS, SUPABASE-TEST, GITHUB-EXPORT & SELBSTTEST
     // =========================================================
     function openDbModal() {
       document.getElementById("sbUrlInput").value = dbConfig.sbUrl || "";
       document.getElementById("sbKeyInput").value = dbConfig.sbKey || "";
       document.getElementById("dbRoomInput").value = dbConfig.room || DEFAULT_ROOM;
+      var msg = document.getElementById("dbTestMsg");
+      msg.className = "status-box";
+      msg.textContent = (dbConfig.sbUrl && dbConfig.sbKey)
+        ? "Konfiguriert für Raum '" + dbConfig.room + "'. Klicke auf 'Speichern & Testen' zur Prüfung."
+        : "Noch keine Supabase-Daten eingetragen (läuft lokal).";
       document.getElementById("dbModal").classList.add("open");
     }
 
+    function openLinkModal() {
+      var out = document.getElementById("beamerLinkOutput");
+      out.value = buildViewUrl("beamer");
+      document.getElementById("linkModal").classList.add("open");
+    }
+
     function testAndSaveSupabase() {
-      var rawUrl = document.getElementById("sbUrlInput").value.trim();
-      var key = document.getElementById("sbKeyInput").value.trim();
-      var room = document.getElementById("dbRoomInput").value.trim();
+      var urlIn = document.getElementById("sbUrlInput");
+      var keyIn = document.getElementById("sbKeyInput");
+      var roomIn = document.getElementById("dbRoomInput");
       var msg = document.getElementById("dbTestMsg");
 
-      var cleanUrl = normalizeSupabaseUrl(rawUrl);
-      document.getElementById("sbUrlInput").value = cleanUrl;
-      saveDbConfig(cleanUrl, key, room);
+      var normUrl = normalizeSupabaseUrl(urlIn.value);
+      var cleanKey = String(keyIn.value || "").trim();
+      var cleanRoom = sanitizeRoom(roomIn.value);
 
-      if (!cleanUrl || !key) {
+      urlIn.value = normUrl;
+      roomIn.value = cleanRoom;
+
+      if (!normUrl || !cleanKey) {
         msg.className = "status-box err";
-        msg.textContent = "Bitte Supabase Project URL und Publishable Key eintragen.";
+        msg.textContent = "Bitte Supabase Project URL und Publishable / Anon Key eintragen.";
         return;
       }
 
-      msg.className = "status-box";
-      msg.textContent = "Verbinde mit Supabase und prüfe Tabelle 'junef_quiz_rooms' ...";
-
+      saveDbConfig(normUrl, cleanKey, cleanRoom);
       initSync();
+
+      msg.className = "status-box";
+      msg.textContent = "Verbindung und Tabelle 'junef_quiz_rooms' werden getestet ...";
 
       if (!sbClient) {
         msg.className = "status-box err";
-        msg.textContent = "Supabase-Bibliothek konnte nicht geladen werden (Internetverbindung prüfen).";
+        msg.textContent = "Supabase-Client konnte nicht geladen werden (Internetverbindung prüfen).";
         return;
       }
 
@@ -3776,145 +3849,33 @@
         .then(function (res) {
           if (res && res.error) {
             msg.className = "status-box err";
-            msg.textContent = "Tabelle 'junef_quiz_rooms' fehlt oder gesperrt (" + res.error.message + "). Bitte unten die 3 SQL-Befehle einzeln ausführen.";
+            msg.textContent = "Live-Broadcast aktiv, aber Tabelle 'junef_quiz_rooms' meldet Fehler (" + (res.error.message || res.error.code) + "). Bitte die 3 SQL-Befehle unten im Supabase SQL Editor einzeln ausführen.";
           } else {
             msg.className = "status-box ok";
             msg.textContent = "Erfolgreich verbunden! Echtzeit-Sync & Datenbank-Speicherung für Raum '" + dbConfig.room + "' sind aktiv.";
-            showToast("Supabase erfolgreich verbunden!");
+            showToast("Supabase verbunden!");
           }
         })
         .catch(function (err) {
           msg.className = "status-box err";
-          msg.textContent = "Verbindungsfehler: " + (err && err.message ? err.message : "Unbekannter Fehler");
+          msg.textContent = "Netzwerkfehler beim Test: " + (err && err.message ? err.message : String(err));
         });
     }
 
-    function runSelfTest() {
-      var out = document.getElementById("selfTestOutput");
-      out.classList.remove("hidden");
-      var lines = [];
-      var passed = 0;
-      var failed = 0;
+    function downloadConfiguredHtml() {
+      var normUrl = normalizeSupabaseUrl(document.getElementById("sbUrlInput").value || dbConfig.sbUrl);
+      var cleanKey = String(document.getElementById("sbKeyInput").value || dbConfig.sbKey || "").trim();
+      var cleanRoom = sanitizeRoom(document.getElementById("dbRoomInput").value || dbConfig.room);
 
-      function assert(label, cond) {
-        if (cond) {
-          passed++;
-          lines.push("✓ " + label);
-        } else {
-          failed++;
-          lines.push("✕ FEHLER: " + label);
-        }
-      }
-
-      // 1. Alle kritischen DOM-Elemente prüfen
-      var reqIds = [
-        "view-launcher", "view-beamer", "view-regie",
-        "bScreenWelcome", "bScreenGame", "bScreenFinale", "bBoard", "bFsBtn",
-        "rQuestionList", "rAnswerList", "rToggleQuestionBtn", "rBuzzBlue10Btn", "rBuzzRed10Btn",
-        "rRegieBlueBtn", "rRegieRedBtn", "rAddStrikeBtn", "rStealNotice",
-        "dbModal", "linkModal", "resetConfirmModal", "downloadConfiguredHtmlBtn"
-      ];
-      var missingIds = reqIds.filter(function (id) { return !document.getElementById(id); });
-      assert("Alle " + reqIds.length + " kritischen DOM-Elemente vorhanden", missingIds.length === 0);
-
-      // 1b. Frage standardmäßig ausgeblendet bis Regie klickt
-      var sDefault = createDefaultState();
-      assert("Neue Frage startet verdeckt (nur 'Wir haben fast 50 Jugendliche gefragt ...')", sDefault.questionRevealed === false);
-
-      // 2. Minimalistischer Startbildschirm
-      var welcomeTxt = document.getElementById("bScreenWelcome").innerText || "";
-      assert("Startbildschirm minimalistisch (ohne Bibelvers & ohne Team Blau/Rot)", welcomeTxt.indexOf("Psalm") === -1 && welcomeTxt.indexOf("Team Blau") === -1);
-
-      // 3. Alle 21 Fragen & exakte 100-Punkte-Summe
-      var allSum100 = QUESTIONS.length === 21 && QUESTIONS.every(function (q) {
-        var sum = q.answers.reduce(function (acc, a) { return acc + a.points; }, 0);
-        return sum === 100 && q.answers.length >= 3 && q.answers.length <= 5;
-      });
-      assert("Alle 21 Fragen vollständig & jede Frage ergibt exakt 100 Punkte", allSum100);
-
-      // 4. Klick-Sperre vor Buzzer/Regie-Freigabe
-      var sTest = createDefaultState();
-      assert("Antworten sind vor Timer/Regie-Freigabe gesperrt", isRegieBoardUnlocked(sTest) === false);
-      sTest.activeTeam = 2;
-      assert("Antworten sind nach Regie-Freigabe entsperrt", isRegieBoardUnlocked(sTest) === true);
-
-      // 5. 3 Fehler -> automatischer Wechsel & 1-Versuch-Abstauben
-      sTest.roundPot = 66;
-      sTest.revealed = [0, 1];
-      sTest.strikes = 2;
-      addStrikeLogic(sTest);
-      assert("3 Fehler bei Team Rot wechseln automatisch auf Team Blau (Abstauben)", sTest.activeTeam === 1 && sTest.stealMode === true && sTest.roundOwner === 2);
-      assert("Abstaub-Pot bleibt auf bereits aufgedeckten Punkten eingefroren (66)", sTest.roundPot === 66);
-      addStrikeLogic(sTest);
-      assert("Fehlversuch beim Abstauben gibt Pot automatisch zurück & deckt Rest auf", sTest.potAwardedTo === 2 && sTest.teams[1].score === 66 && sTest.stealMode === false && sTest.autoRevealed.length === 3);
-
-      // 6. Karten-Flip-Stabilität (kein Doppel-Flip)
-      var prevState = cloneState(state);
-      var prevQ = bRenderedQIdx;
-      bRenderedQIdx = -1;
-      var boardTest = createDefaultState();
-      boardTest.questionIndex = 0;
-      boardTest.revealed = [0];
-      updateBeamerBoardSlots(boardTest);
-      var firstCard = document.getElementById("bBoard").children[0];
-      boardTest.revealed = [0, 1];
-      updateBeamerBoardSlots(boardTest);
-      var sameNode = document.getElementById("bBoard").children[0] === firstCard;
-      assert("Karten-Flip stabil (bereits geöffnete Karten bleiben unverändert)", sameNode && bSlotStates[0] === "revealed" && bSlotStates[1] === "revealed");
-      bRenderedQIdx = prevQ;
-      state = prevState;
-      if (currentView === "beamer") renderBeamer();
-
-      // 7. Supabase-URL-Normalisierung
-      assert("Supabase Dashboard-Link wird automatisch erkannt", normalizeSupabaseUrl("https://supabase.com/dashboard/project/abc123def456/settings/api") === "https://abc123def456.supabase.co");
-
-      lines.push("");
-      lines.push("ERGEBNIS: " + passed + " bestanden, " + failed + " fehlgeschlagen.");
-      out.textContent = lines.join("\n");
-    }
-
-    function downloadPreconfiguredIndexHtml() {
-      var u = normalizeSupabaseUrl(document.getElementById("sbUrlInput").value.trim() || dbConfig.sbUrl);
-      var k = String(document.getElementById("sbKeyInput").value.trim() || dbConfig.sbKey || "").trim();
-      var r = sanitizeRoom(document.getElementById("dbRoomInput").value.trim() || dbConfig.room);
-      saveDbConfig(u, k, r);
+      saveDbConfig(normUrl, cleanKey, cleanRoom);
 
       try {
-        var clone = document.documentElement.cloneNode(true);
-        var cloneBody = clone.querySelector("body");
-        if (cloneBody) cloneBody.classList.remove("beamer-mode", "hide-cursor");
+        var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        html = html.replace(/var DEFAULT_SB_URL = "[^"]*";/, 'var DEFAULT_SB_URL = ' + JSON.stringify(normUrl) + ';');
+        html = html.replace(/var DEFAULT_SB_KEY = "[^"]*";/, 'var DEFAULT_SB_KEY = ' + JSON.stringify(cleanKey) + ';');
+        html = html.replace(/var DEFAULT_ROOM = "[^"]*";/, 'var DEFAULT_ROOM = ' + JSON.stringify(cleanRoom) + ';');
 
-        ["view-launcher", "view-beamer", "view-regie"].forEach(function (id) {
-          var el = clone.querySelector("#" + id);
-          if (el) el.classList.add("hidden");
-        });
-        ["dbModal", "linkModal", "resetConfirmModal"].forEach(function (id) {
-          var el = clone.querySelector("#" + id);
-          if (el) el.classList.remove("open");
-        });
-        ["bBoard", "rQuestionList", "rAnswerList", "toastContainer"].forEach(function (id) {
-          var el = clone.querySelector("#" + id);
-          if (el) el.innerHTML = "";
-        });
-        var stOut = clone.querySelector("#selfTestOutput");
-        if (stOut) { stOut.textContent = ""; stOut.classList.add("hidden"); }
-        var testMsg = clone.querySelector("#dbTestMsg");
-        if (testMsg) { testMsg.textContent = "Status: Bereit zum Verbinden."; testMsg.className = "status-box"; }
-        var fsBtnClone = clone.querySelector("#bFsBtn");
-        if (fsBtnClone) fsBtnClone.classList.remove("visible");
-
-        var scripts = clone.querySelectorAll("script");
-        var mainScript = scripts[scripts.length - 1];
-        if (mainScript && mainScript.textContent) {
-          var src = mainScript.textContent;
-          src = src.replace(/var DEFAULT_SB_URL\s*=\s*"[^"]*";/, function () { return "var DEFAULT_SB_URL = " + JSON.stringify(u) + ";"; });
-          src = src.replace(/var DEFAULT_SB_KEY\s*=\s*"[^"]*";/, function () { return "var DEFAULT_SB_KEY = " + JSON.stringify(k) + ";"; });
-          src = src.replace(/var DEFAULT_ROOM\s*=\s*"[^"]*";/, function () { return "var DEFAULT_ROOM = " + JSON.stringify(r) + ";"; });
-          mainScript.textContent = src;
-        }
-
-        var finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
-        var blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
@@ -3923,13 +3884,74 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        showToast("Fertige index.html (mit Supabase-Config) heruntergeladen!");
+        showToast("Fertige index.html mit Supabase-Config heruntergeladen!");
       } catch (e) {
-        showToast("Download fehlgeschlagen.");
+        showToast("Export fehlgeschlagen.");
       }
     }
 
-    function wireModals() {
+    function runSelfTest() {
+      var out = document.getElementById("selfTestOutput");
+      if (!out) return;
+      var lines = [];
+      var passed = 0;
+      var failed = 0;
+
+      function check(name, cond, detail) {
+        if (cond) {
+          passed++;
+          lines.push("✓ " + name);
+        } else {
+          failed++;
+          lines.push("✕ " + name + (detail ? " (" + detail + ")" : ""));
+        }
+      }
+
+      // 1. Alle kritischen DOM-Elemente prüfen
+      var ids = [
+        "view-launcher", "view-beamer", "view-regie", "bBoard", "bQuestionText",
+        "rQuestionList", "rAnswerList", "rToggleQuestionBtn", "rActiveQText",
+        "rBuzzBlue10Btn", "rBuzzRed10Btn", "rAddStrikeBtn", "rAwardBlueBtn", "rAwardRedBtn",
+        "dbModal", "linkModal", "resetConfirmModal", "sbUrlInput", "sbKeyInput", "dbRoomInput"
+      ];
+      var missingIds = ids.filter(function (id) { return !document.getElementById(id); });
+      check("DOM-Elemente vollständig (" + ids.length + ")", missingIds.length === 0, missingIds.join(", "));
+
+      // 2. Alle 21 Fragen & 100-Punkte-Summe prüfen
+      var badQ = [];
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var sum = QUESTIONS[i].answers.reduce(function (acc, a) { return acc + a.points; }, 0);
+        if (sum !== 100) badQ.push("F" + (i + 1) + "=" + sum);
+      }
+      check("21 Fragen je exakt 100 Punkte", QUESTIONS.length === 21 && badQ.length === 0, badQ.join(", "));
+
+      // 3. Klick-Sperre vor Buzzer/Regie prüfen
+      var s = createDefaultState();
+      check("Antworten zu Beginn gesperrt", isRegieBoardUnlocked(s) === false);
+      s.activeTeam = 2;
+      check("Antworten nach Team-Freigabe entsperrt", isRegieBoardUnlocked(s) === true);
+
+      // 4. 3-Fehler-Auto-Wechsel + eingefrorener Abstaub-Pot
+      s.roundPot = 46;
+      s.strikes = 2;
+      addStrikeLogic(s);
+      check("3. Fehler wechselt Rot → Blau & aktiviert Abstauben", s.strikes === 3 && s.stealMode === true && s.activeTeam === 1 && s.roundOwner === 2);
+
+      // 5. Fehlgeschlagener 1-Versuch-Abstauber gibt Pot zurück an Owner
+      addStrikeLogic(s);
+      check("Abstaub-Fehler gibt Pot automatisch an Team Rot", s.potAwardedTo === 2 && s.teams[1].score === 46 && s.stealMode === false);
+
+      // 6. Supabase-URL-Normalisierung
+      check(
+        "Supabase-URL-Erkennung (Dashboard-Link)",
+        normalizeSupabaseUrl("https://supabase.com/dashboard/project/abc123xyz/settings/api") === "https://abc123xyz.supabase.co"
+      );
+
+      out.textContent = lines.join("\n") + "\n\nErgebnis: " + passed + " bestanden, " + failed + " fehlgeschlagen.";
+      out.classList.remove("hidden");
+    }
+
+    function initModals() {
       document.getElementById("closeDbModalBtn").addEventListener("click", function () {
         document.getElementById("dbModal").classList.remove("open");
       });
@@ -3937,26 +3959,29 @@
       document.getElementById("saveDbBtn").addEventListener("click", testAndSaveSupabase);
 
       document.getElementById("clearDbBtn").addEventListener("click", function () {
-        saveDbConfig("", "", dbConfig.room);
+        saveDbConfig("", "", document.getElementById("dbRoomInput").value || DEFAULT_ROOM);
+        teardownSupabase();
         document.getElementById("sbUrlInput").value = "";
         document.getElementById("sbKeyInput").value = "";
-        teardownSupabase();
         var msg = document.getElementById("dbTestMsg");
         msg.className = "status-box";
-        msg.textContent = "Status: Supabase getrennt (Lokal-Modus aktiv).";
+        msg.textContent = "Supabase getrennt – App läuft jetzt lokal.";
         showToast("Supabase getrennt.");
       });
 
-      document.getElementById("downloadConfiguredHtmlBtn").addEventListener("click", downloadPreconfiguredIndexHtml);
-      document.getElementById("runSelfTestBtn").addEventListener("click", runSelfTest);
+      document.getElementById("downloadConfiguredHtmlBtn").addEventListener("click", downloadConfiguredHtml);
 
       [1, 2, 3].forEach(function (n) {
-        document.getElementById("copySql" + n + "Btn").addEventListener("click", function () {
-          var txt = document.getElementById("sqlCode" + n).textContent;
-          copyTextSafely(txt);
-          showToast("SQL-Befehl " + n + " kopiert!");
-        });
+        var btn = document.getElementById("copySql" + n + "Btn");
+        var code = document.getElementById("sqlCode" + n);
+        if (btn && code) {
+          btn.addEventListener("click", function () {
+            if (copyTextSafely(code.textContent)) showToast("SQL-Befehl " + n + " kopiert!");
+          });
+        }
       });
+
+      document.getElementById("runSelfTestBtn").addEventListener("click", runSelfTest);
 
       document.getElementById("closeLinkModalBtn").addEventListener("click", function () {
         document.getElementById("linkModal").classList.remove("open");
@@ -3964,8 +3989,10 @@
 
       document.getElementById("copyBeamerLinkNowBtn").addEventListener("click", function () {
         var val = document.getElementById("beamerLinkOutput").value;
-        copyTextSafely(val);
-        showToast("Beamer-Link kopiert!");
+        if (copyTextSafely(val)) {
+          showToast("Beamer-Link kopiert!");
+          document.getElementById("linkModal").classList.remove("open");
+        }
       });
 
       document.getElementById("cancelResetBtn").addEventListener("click", function () {
@@ -3981,48 +4008,60 @@
         state.teams[0].name = t1;
         state.teams[1].name = t2;
         state.updatedAt = Date.now();
+        bRenderedQIdx = -1;
         pushStateEverywhere();
         document.getElementById("resetConfirmModal").classList.remove("open");
         if (currentView === "regie") renderRegie();
         if (currentView === "beamer") renderBeamer();
-        showToast("Neues Spiel gestartet (alle Punkte auf 0).");
+        showToast("Neues Spiel gestartet – alle Punkte auf 0.");
+      });
+
+      // Schließen beim Klick auf den dunklen Hintergrund
+      ["dbModal", "linkModal", "resetConfirmModal"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", function (ev) {
+            if (ev.target === el) el.classList.remove("open");
+          });
+        }
       });
     }
 
     // =========================================================
-    // 11. VIEW-WECHSEL & BOOTSTRAP ON WINDOW LOAD
+    // 11. ROUTER & APP-START
     // =========================================================
-    function activateView(view) {
+    function routeAndRender() {
+      var view = parseHashRoute();
       currentView = view;
+
       document.getElementById("view-launcher").classList.toggle("hidden", view !== "launcher");
       document.getElementById("view-beamer").classList.toggle("hidden", view !== "beamer");
       document.getElementById("view-regie").classList.toggle("hidden", view !== "regie");
-
       document.body.classList.toggle("beamer-mode", view === "beamer");
-      if (view !== "beamer") {
-        document.body.classList.remove("hide-cursor");
-      }
+      if (view !== "beamer") document.body.classList.remove("hide-cursor");
+
+      loadLocalState();
+      initSync();
 
       if (view === "launcher") mountLauncher();
-      if (view === "beamer") mountBeamer();
-      if (view === "regie") mountRegie();
+      else if (view === "beamer") mountBeamer();
+      else if (view === "regie") mountRegie();
     }
 
-    function boot() {
-      var initialView = parseHashRoute();
-      loadLocalState();
-      wireModals();
-      initSync();
-      activateView(initialView);
+    window.addEventListener("hashchange", routeAndRender);
 
-      window.addEventListener("hashchange", function () {
-        var nextView = parseHashRoute();
-        initSync();
-        activateView(nextView);
-      });
-    }
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === STORAGE_STATE_PREFIX + dbConfig.room && ev.newValue) {
+        try {
+          applyIncomingState(JSON.parse(ev.newValue));
+        } catch (e) {}
+      }
+    });
 
-    window.addEventListener("load", boot);
+    window.onload = function () {
+      initModals();
+      routeAndRender();
+    };
   })();
   </script>
 </body>

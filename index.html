@@ -2172,7 +2172,7 @@
 
       <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
         <div class="row" style="justify-content:space-between;">
-          <span class="r-panel-title">Eingebauter Selbsttest (16 Prüfdurchläufe)</span>
+          <span class="r-panel-title">Eingebauter Selbsttest (18 Prüfdurchläufe)</span>
           <button id="runSelfTestBtn" type="button" class="btn btn-sm btn-gold">Alle Tests starten</button>
         </div>
         <div id="selfTestLog" class="test-log">
@@ -3343,6 +3343,18 @@
       selectQuestion(0);
     }
 
+    function startTurnTimer(ctx, teamNum, seconds, delayMs) {
+      var dur = seconds || 10;
+      ctx.timer = {
+        running: true,
+        duration: dur,
+        startedAt: Date.now() + (delayMs || 0),
+        team: teamNum,
+        expired: false,
+        awaitingDecision: false
+      };
+    }
+
     function startBuzzer(teamNum, seconds) {
       var rcCheck = getRoundContext(state);
       if (rcCheck.ctx.faceoffPhase === "counter" && rcCheck.ctx.activeTeam && teamNum !== rcCheck.ctx.activeTeam) {
@@ -3353,6 +3365,7 @@
         if (!isTutorialDemoActive(s)) s.scene = "game";
         var rc = getRoundContext(s);
         var ctx = rc.ctx;
+        var prevTeam = ctx.activeTeam;
         if (ctx.faceoffPhase === "idle") {
           ctx.faceoffPhase = "first";
           ctx.faceoffFirstTeam = teamNum;
@@ -3370,7 +3383,7 @@
           expired: false,
           awaitingDecision: true
         };
-        s.fx = { type: "buzz", team: teamNum, ts: Date.now() };
+        s.fx = { type: "buzz", team: teamNum, teamChanged: (prevTeam !== teamNum), ts: Date.now() };
       });
     }
 
@@ -3384,6 +3397,7 @@
         if (!isTutorialDemoActive(s)) s.scene = "game";
         var rc = getRoundContext(s);
         var ctx = rc.ctx;
+        var prevTeam = ctx.activeTeam;
         if (ctx.faceoffPhase === "idle") {
           ctx.faceoffPhase = "first";
           ctx.faceoffFirstTeam = teamNum;
@@ -3396,7 +3410,9 @@
         ctx.timer.running = false;
         ctx.timer.expired = false;
         ctx.timer.awaitingDecision = false;
-        s.fx = { type: "team_switch", team: teamNum, ts: Date.now() };
+        if (prevTeam !== teamNum) {
+          s.fx = { type: "team_switch", team: teamNum, ts: Date.now() };
+        }
       });
     }
 
@@ -3404,19 +3420,24 @@
       commit(function (s) {
         var rc = getRoundContext(s);
         var ctx = rc.ctx;
+        var prevTeam = ctx.activeTeam;
         if (ctx.faceoffPhase === "counter") {
           var targetTeam = ctx.faceoffFirstTeam || ctx.activeTeam || 1;
           ctx.faceoffPhase = "playing";
           ctx.activeTeam = targetTeam;
           ctx.roundUnlocked = true;
           ctx.strikes = 0;
-          ctx.timer.running = false;
-          ctx.timer.expired = false;
-          ctx.timer.awaitingDecision = false;
-          s.fx = { type: "team_switch", team: targetTeam, ts: Date.now() };
+          var switched = (prevTeam !== targetTeam);
+          startTurnTimer(ctx, targetTeam, 10, switched ? 1400 : 300);
+          if (switched) {
+            s.fx = { type: "team_switch", team: targetTeam, ts: Date.now() };
+          }
         } else if (ctx.faceoffPhase === "first") {
           ctx.faceoffPhase = "playing";
           ctx.roundUnlocked = true;
+          if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
+            startTurnTimer(ctx, ctx.activeTeam, 10, 300);
+          }
         }
       });
     }
@@ -3462,11 +3483,15 @@
         if (ctx.faceoffPhase === "counter") {
           if (ctx.faceoffFirstPoints >= 0) {
             var winnerT = ctx.faceoffFirstTeam || otherTeam(ctx.activeTeam || 1);
+            var changedBack = (ctx.activeTeam !== winnerT);
             ctx.faceoffPhase = "playing";
             ctx.activeTeam = winnerT;
             ctx.roundUnlocked = true;
             ctx.strikes = 0;
-            s.fx = { type: "team_switch", team: winnerT, ts: Date.now() };
+            startTurnTimer(ctx, winnerT, 10, changedBack ? 1500 : 300);
+            if (changedBack) {
+              s.fx = { type: "team_switch", team: winnerT, ts: Date.now() };
+            }
           } else {
             ctx.faceoffPhase = "idle";
             ctx.faceoffFirstTeam = 0;
@@ -3481,6 +3506,7 @@
         var nextTeam = otherTeam(ctx.activeTeam || 1);
         ctx.activeTeam = nextTeam;
         ctx.roundUnlocked = true;
+        startTurnTimer(ctx, nextTeam, 10, 1400);
         s.fx = { type: "team_switch", team: nextTeam, ts: Date.now() };
       });
     }
@@ -3553,6 +3579,8 @@
             if (ctx.revealed.length >= rc.answers.length) {
               finalizeRoundAwardInternal(s, rc, firstTeam, calcContextPot(ctx, rc.answers));
             } else {
+              // Kein Konter nötig -> Team ist direkt wieder mit 10s-Timer unter Zeitdruck (ohne erneutes Team-Banner)
+              startTurnTimer(ctx, firstTeam, 10, 900);
               s.fx = { type: "reveal", ts: Date.now() };
             }
           } else {
@@ -3569,10 +3597,12 @@
 
         // Buzzer-/Konter-Duell: Zweites Team hat 1 Versuch, einen höheren Wert zu nennen
         if (ctx.faceoffPhase === "counter") {
+          var prevCounterTeam = ctx.activeTeam;
           var counterPts = rc.answers[ansIdx] ? rc.answers[ansIdx].points : 0;
           var counterNow = ctx.activeTeam || otherTeam(ctx.faceoffFirstTeam || 1);
           var firstOrig = ctx.faceoffFirstTeam || otherTeam(counterNow);
           var roundOwner = (counterPts > ctx.faceoffFirstPoints) ? counterNow : firstOrig;
+          var ownerSwitched = (roundOwner !== prevCounterTeam);
 
           ctx.faceoffPhase = "playing";
           ctx.activeTeam = roundOwner;
@@ -3582,7 +3612,12 @@
           if (ctx.revealed.length >= rc.answers.length) {
             finalizeRoundAwardInternal(s, rc, roundOwner, calcContextPot(ctx, rc.answers));
           } else {
-            s.fx = { type: "reveal_and_switch", team: roundOwner, ts: Date.now() };
+            startTurnTimer(ctx, roundOwner, 10, ownerSwitched ? 1600 : 900);
+            if (ownerSwitched) {
+              s.fx = { type: "reveal_and_switch", team: roundOwner, ts: Date.now() };
+            } else {
+              s.fx = { type: "reveal", ts: Date.now() };
+            }
           }
           return;
         }
@@ -3592,6 +3627,10 @@
           return;
         }
 
+        // Im laufenden Spiel direkt frischer 10s-Timer für die nächste Antwort (kein Team-Banner)
+        if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
+          startTurnTimer(ctx, ctx.activeTeam, 10, 900);
+        }
         s.fx = { type: "reveal", ts: Date.now() };
       });
     }
@@ -3654,6 +3693,7 @@
             ctx.activeTeam = winT;
             ctx.roundUnlocked = true;
             ctx.strikes = 0;
+            startTurnTimer(ctx, winT, 10, 1900);
             s.fx = { type: "faceoff_miss_switch", nextTeam: winT, ts: Date.now() };
           } else {
             ctx.faceoffPhase = "idle";
@@ -3678,6 +3718,9 @@
           ctx.activeTeam = stealer;
           s.fx = { type: "strike_and_switch", count: 3, nextTeam: stealer, ts: Date.now() };
         } else {
+          if (ctx.activeTeam === 1 || ctx.activeTeam === 2) {
+            startTurnTimer(ctx, ctx.activeTeam, 10, 1200);
+          }
           s.fx = { type: "strike", count: ctx.strikes, ts: Date.now() };
         }
       });
@@ -3722,8 +3765,10 @@
     // =========================================================
     function getTimerRemainingSec(t) {
       if (!t || !t.running) return t && t.expired ? 0 : (t && t.duration ? t.duration : 10);
+      var dur = t.duration || 10;
       var elapsed = (Date.now() - t.startedAt) / 1000;
-      return Math.max(0, t.duration - elapsed);
+      if (elapsed <= 0) return dur;
+      return Math.max(0, dur - elapsed);
     }
 
     function handleTimerExpiry(s) {
@@ -3835,7 +3880,7 @@
         playSfx("reveal_question");
       } else if (fx.type === "buzz") {
         playSfx("buzz");
-        if (currentView === "beamer") {
+        if (currentView === "beamer" && fx.teamChanged) {
           showBannerOverlay(teamName(fx.team), "", fx.team === 1 ? "blue" : "red", 1200);
         }
       } else if (fx.type === "team_switch") {
@@ -4497,7 +4542,7 @@
 
         if (ctx.faceoffPhase === "first") {
           fTitle.textContent = "Eröffnung: " + teamName(ctx.activeTeam);
-          fSub.textContent = "Höchster Wert (" + getMaxAnswerPoints(rc.answers) + " Pkt) startet sofort die Runde. Bei einem niedrigeren Wert oder Fehler darf erst " + teamName(otherTeam(ctx.activeTeam || 1)) + " kontern.";
+          fSub.textContent = "Höchster Wert (" + getMaxAnswerPoints(rc.answers) + " Pkt) startet sofort die Runde mit 10s-Timer. Bei einem niedrigeren Wert oder Fehler darf erst " + teamName(otherTeam(ctx.activeTeam || 1)) + " kontern.";
           skipBtn.textContent = "Direkt ohne Konter weiterspielen";
         } else {
           var cTeam = ctx.activeTeam || otherTeam(ctx.faceoffFirstTeam || 1);
@@ -4989,6 +5034,39 @@
           (hPub.apikey === "sb_publishable_demo123" && !hPub.Authorization) &&
           (!!hJwt.Authorization);
         check("Supabase URL-Bereinigung & Publishable-Key-Header", sbFixOk, "Kein /rest/v1-404 & kein Bearer-401");
+
+        // 16. Auto-Timer startet direkt nach Höchstwert (kein Konter) & bei weiteren Antworten im Zug
+        state = createDefaultState();
+        selectQuestion(0); // Frage 1: Platz 1 = 46 Pkt (Höchstwert)
+        startBuzzer(1, 10);
+        revealAnswer(0); // Höchstwert getroffen -> direkt playing + 10s Auto-Timer ohne Banner
+        var autoTimerOnTop = (state.faceoffPhase === "playing" && state.timer.running === true && state.timer.team === 1 && state.fx.type === "reveal");
+        revealAnswer(1); // Nächste Antwort im Zug -> wieder 10s Auto-Timer ohne Team-Banner
+        var autoTimerOnNext = (state.timer.running === true && state.timer.team === 1 && state.fx.type === "reveal");
+        check(
+          "Auto-10s-Timer nach Höchstwert & weiteren Antworten aktiv",
+          autoTimerOnTop && autoTimerOnNext,
+          "Direkt 10s-Timer ohne Pause"
+        );
+
+        // 17. Team-Banner erscheint NUR bei echtem Wechsel (nicht wiederholt für dasselbe Team)
+        state = createDefaultState();
+        selectQuestion(0);
+        startBuzzer(1, 10); // 0 -> 1: Wechsel -> Banner erlaubt
+        var firstBuzzBanner = !!(state.fx && state.fx.teamChanged === true);
+        startBuzzer(1, 10); // 1 -> 1: schon Blau -> KEIN Banner
+        var sameTeamNoBanner = !!(state.fx && state.fx.teamChanged === false);
+        revealAnswer(1); // Blau trifft 20 Pkt (< 46) -> Wechsel zu Rot (Banner erlaubt)
+        var switchToRedBanner = !!(state.fx && state.fx.type === "reveal_and_switch" && state.fx.team === 2);
+        startBuzzer(2, 10); // 2 -> 2: schon Rot -> KEIN zweites Rot-Banner beim Konter-Start
+        var counterStartNoDupBanner = !!(state.fx && state.fx.teamChanged === false);
+        revealAnswer(0); // Rot trifft 46 Pkt (> 20) -> Rot bleibt dran -> KEIN zweites Rot-Banner + Auto-Timer
+        var counterWinNoDupBanner = !!(state.fx && state.fx.type === "reveal" && state.timer.running === true);
+        check(
+          "Team-Banner nur bei echtem Team-Wechsel (kein Doppel-Popup)",
+          firstBuzzBanner && sameTeamNoBanner && switchToRedBanner && counterStartNoDupBanner && counterWinNoDupBanner,
+          "Nur bei echtem Wechsel"
+        );
       } catch (err) {
         check("Laufzeitfehler im Selbsttest", false, err && err.message ? err.message : String(err));
       } finally {

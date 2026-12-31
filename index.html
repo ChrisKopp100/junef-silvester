@@ -465,7 +465,6 @@
       border-radius: 999px;
       background: rgba(212, 175, 55, 0.22);
       border: 1px solid rgba(212, 175, 55, 0.4);
-      cursor: pointer;
       transition: background-color 0.2s ease, width 0.2s ease;
     }
 
@@ -704,7 +703,6 @@
     }
 
     .b-tut-board .b-slot {
-      cursor: pointer;
       min-height: 44px;
       max-height: 84px;
     }
@@ -723,62 +721,6 @@
       width: clamp(34px, min(3.4vw, 5vh), 50px);
       height: clamp(34px, min(3.4vw, 5vh), 50px);
       font-size: clamp(18px, min(2vw, 3vh), 28px);
-    }
-
-    .b-tut-footer {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 2px;
-    }
-
-    .b-tut-nav-btn {
-      padding: clamp(7px, 1vh, 10px) clamp(12px, 1.4vw, 18px);
-      border-radius: 10px;
-      border: 1.5px solid var(--gold-line);
-      background: rgba(20, 17, 10, 0.94);
-      color: var(--ivory);
-      font-family: inherit;
-      font-size: clamp(11.5px, min(1.05vw, 1.7vh), 15px);
-      font-weight: 800;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .b-tut-nav-btn:hover:not(:disabled) {
-      background: rgba(212, 175, 55, 0.2);
-      border-color: var(--gold-bright);
-    }
-
-    .b-tut-nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .b-tut-nav-btn.primary {
-      background: linear-gradient(135deg, #f3d574 0%, #d4af37 52%, #a67c1e 100%);
-      color: #090805;
-      border-color: #ffe99d;
-    }
-
-    .b-tut-nav-btn.primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #fae396 0%, #e4be46 52%, #bd9128 100%);
-    }
-
-    .b-tut-nav-btn.blue {
-      border-color: var(--blue-border);
-      background: rgba(29, 78, 216, 0.35);
-      color: #dbeafe;
-    }
-
-    .b-tut-nav-btn.red {
-      border-color: var(--red-border);
-      background: rgba(185, 28, 28, 0.35);
-      color: #fee2e2;
     }
 
     /* Screen 2: Aktives Spielfeld (Schwarz-Gold) */
@@ -1314,36 +1256,6 @@
       height: 100%;
       pointer-events: none;
       z-index: 45;
-    }
-
-    /* Beamer Hover-Helfer (nur kurz bei Mausbewegung sichtbar, im Vollbild komplett weg) */
-    .b-fs-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 50;
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: 1.5px solid var(--gold);
-      background: rgba(14, 12, 8, 0.92);
-      color: var(--gold-bright);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-
-    .b-tut-btn {
-      right: auto;
-      left: 16px;
-    }
-
-    .b-fs-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
     }
 
     /* =========================================================
@@ -1907,7 +1819,7 @@
       </div>
     </div>
 
-    <!-- Screen 1b: Interaktives Tutorial (Regeln + Diagramme + komplette Übungsrunden) -->
+    <!-- Screen 1b: Interaktives Tutorial (reine Beamer-Ausgabe, Steuerung über Regie) -->
     <div id="bScreenTutorial" class="b-screen">
       <div class="b-tut-wrap">
         <div class="b-tut-topbar">
@@ -1917,18 +1829,6 @@
         </div>
 
         <div id="bTutStage" class="b-tut-stage"></div>
-
-        <div class="b-tut-footer">
-          <button id="bTutPrevBtn" type="button" class="b-tut-nav-btn">Zurück</button>
-          <div id="bTutDemoControls" class="row-wrap hidden" style="justify-content:center;">
-            <button id="bTutBuzzBlueBtn" type="button" class="b-tut-nav-btn blue">Buzzer Blau (10s)</button>
-            <button id="bTutBuzzRedBtn" type="button" class="b-tut-nav-btn red">Buzzer Rot (10s)</button>
-            <button id="bTutDemoStrikeBtn" type="button" class="b-tut-nav-btn" style="border-color:var(--red-border);color:#fecaca;">Fehler +1 (X)</button>
-            <button id="bTutDemoRevealAllBtn" type="button" class="b-tut-nav-btn">Rest zeigen</button>
-            <button id="bTutDemoResetRoundBtn" type="button" class="b-tut-nav-btn">Runde neu</button>
-          </div>
-          <button id="bTutNextBtn" type="button" class="b-tut-nav-btn primary">Weiter</button>
-        </div>
       </div>
     </div>
 
@@ -2008,10 +1908,6 @@
 
     <!-- Gold-Konfetti-Canvas -->
     <canvas id="confettiCanvas"></canvas>
-
-    <!-- Beamer-Helfer (erscheinen nur kurz bei Mausbewegung, nie im Vollbild) -->
-    <button id="bTutBtn" type="button" class="b-fs-btn b-tut-btn">Tutorial starten (T)</button>
-    <button id="bFsBtn" type="button" class="b-fs-btn">Vollbild aktivieren (F / Doppelklick)</button>
   </section>
 
   <!-- =========================================================
@@ -2175,6 +2071,10 @@
         <div id="rFaceoffBox" class="r-box highlight-gold hidden">
           <div id="rFaceoffTitle" style="font-size:13px;font-weight:900;color:var(--gold-bright);">Konter-Duell aktiv</div>
           <div id="rFaceoffSub" style="font-size:12px;color:var(--ivory);line-height:1.4;"></div>
+          <div id="rCounterStartRow" class="grid-2 hidden">
+            <button id="rStartCounterTimerBtn" type="button" class="btn btn-gold">Konter starten (10s)</button>
+            <button id="rUnlockCounterBtn" type="button" class="btn">Direkt freigeben</button>
+          </div>
           <button id="rSkipFaceoffBtn" type="button" class="btn btn-sm">Konter überspringen (Runde direkt weiter)</button>
         </div>
 
@@ -2259,7 +2159,7 @@
         <input id="dbRoomInput" type="text" placeholder="junef-silvester-2026" autocomplete="off" />
       </div>
 
-      <div id="dbTestStatus" class="status-pill muted" style="align-self:flex-start;">Noch nicht getestet</div>
+      <div id="dbTestStatus" class="status-pill muted" style="align-self:flex-start;white-space:normal;text-align:left;line-height:1.4;">Noch nicht getestet</div>
 
       <div class="grid-2">
         <button id="saveAndTestDbBtn" type="button" class="btn btn-gold">Speichern &amp; Testen</button>
@@ -2272,11 +2172,11 @@
 
       <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
         <div class="row" style="justify-content:space-between;">
-          <span class="r-panel-title">Eingebauter Selbsttest (14 Prüfdurchläufe)</span>
+          <span class="r-panel-title">Eingebauter Selbsttest (16 Prüfdurchläufe)</span>
           <button id="runSelfTestBtn" type="button" class="btn btn-sm btn-gold">Alle Tests starten</button>
         </div>
         <div id="selfTestLog" class="test-log">
-          <div style="color:var(--muted);">Klicke auf „Alle Tests starten“, um alle 21 Fragen, das Tutorial inkl. kompletter Übungsrunde, das Konter-Duell (höherer Wert übernimmt die Runde), die Klick-Sperre, Timer ohne Auto-Wechsel, 3-Fehler-Abstauben, Karten-Flip und GitHub-Export automatisch durchzuprüfen.</div>
+          <div style="color:var(--muted);">Klicke auf „Alle Tests starten“, um Beamer-Ausgabe ohne Buttons, alle 21 Fragen, das Tutorial inkl. Konter-Sperre, die Klick-Sperre, Timer ohne Auto-Wechsel, 3-Fehler-Abstauben, Karten-Flip und GitHub-Export automatisch durchzuprüfen.</div>
         </div>
       </div>
     </div>
@@ -2583,13 +2483,13 @@
     var TUTORIAL_SLIDES = [
       {
         kind: "info",
-        kicker: "Schritt 2 · Buzzer & Konter-Duell",
-        title: "Team Blau gegen Team Rot",
-        modHint: "Erkläre den Buzzer-Start und den Konter: Trifft Team 1 nicht die höchste Punktzahl, darf Team 2 einmal versuchen, eine höhere Antwort zu nennen und die Runde an sich zu reißen.",
+        kicker: "Schritt 1 · Das Spielprinzip",
+        title: "Erratet die Top-Antworten!",
+        modHint: "Begrüße beide Teams und erkläre das Prinzip: Wir haben fast 50 Jugendliche aus der Junef befragt. Die 3 bis 5 häufigsten Antworten liegen verdeckt auf dem Board und ergeben zusammen 100 Punkte.",
         points: [
-          "Erst wird die Frage eingeblendet, dann geht es an den Buzzer (10 Sekunden Antwortzeit).",
-          "Trifft Team 1 die höchste Punktzahl, spielt es direkt weiter.",
-          "Sonst darf Team 2 einmal kontern: Höhere Punktzahl übernimmt die Runde - sonst spielt Team 1 weiter!"
+          "Wir haben fast 50 Jugendliche aus der Junef zu 21 Fragen rund ums Jahr befragt.",
+          "Die 3 bis 5 häufigsten Antworten liegen verdeckt auf dem Board.",
+          "Jede Antwort bringt Punkte - alle Antworten einer Frage ergeben zusammen 100 Punkte."
         ],
         svg:
           '<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">' +
@@ -2615,13 +2515,13 @@
       },
       {
         kind: "info",
-        kicker: "Schritt 2 · Buzzer & Timer",
+        kicker: "Schritt 2 · Buzzer & Konter-Duell",
         title: "Team Blau gegen Team Rot",
-        modHint: "Erkläre den Buzzer-Start: Wer zuerst buzzert, bekommt 10 Sekunden zum Antworten. Der Hintergrund färbt sich in der Farbe des aktiven Teams.",
+        modHint: "Erkläre den Buzzer-Start und den Konter: Trifft Team 1 nicht die höchste Punktzahl, darf Team 2 einmal versuchen, eine höhere Antwort zu nennen und die Runde an sich zu reißen.",
         points: [
-          "Zwei Teams spielen gegeneinander: Team Blau gegen Team Rot.",
-          "Erst wird die Frage vorgelesen und eingeblendet - dann geht es an den Buzzer.",
-          "Nach dem Buzzer laufen 10 Sekunden: Fällt keine Antwort, darf das andere Team übernehmen."
+          "Erst wird die Frage eingeblendet, dann geht es an den Buzzer (10 Sekunden Antwortzeit).",
+          "Trifft Team 1 direkt den höchsten Wert, spielt es sofort weiter.",
+          "Sonst darf das andere Team einmal kontern: Ein höherer Wert übernimmt die Runde - sonst spielt Team 1 weiter!"
         ],
         svg:
           '<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">' +
@@ -2802,7 +2702,6 @@
     var bAutoRevealTimers = [];
     var bStrikeOverlayTimer = null;
     var bBannerOverlayTimer = null;
-    var bHoverTimer = null;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -2823,8 +2722,28 @@
     }
 
     function normalizeSbUrl(url) {
-      var u = String(url || "").trim().replace(/\/+$/, "");
-      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+      var u = String(url || "").trim();
+      if (!u) return "";
+
+      // Falls aus Versehen die Supabase-Dashboard-URL kopiert wurde -> Projekt-ID extrahieren
+      var dashMatch = u.match(/supabase\.com\/dashboard\/project\/([a-z0-9-]+)/i);
+      if (dashMatch && dashMatch[1]) {
+        return "https://" + dashMatch[1] + ".supabase.co";
+      }
+
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      u = u.split("#")[0].split("?")[0];
+      u = u.replace(/\/(rest|auth|realtime|storage|functions)\/v1.*$/i, "");
+      u = u.replace(/\/+$/, "");
+
+      // Bei Standard-Supabase-Domains sicher nur das Basis-Origin (https://xxxx.supabase.co) nutzen
+      try {
+        var parsed = new URL(u);
+        if (/\.supabase\.(co|in|red)$/i.test(parsed.hostname)) {
+          return parsed.origin;
+        }
+      } catch (e) {}
+
       return u;
     }
 
@@ -2934,7 +2853,7 @@
 
     function isContextUnlocked(ctx) {
       if (ctx.roundAwarded) return false;
-      return !!(ctx.roundUnlocked || ctx.activeTeam === 1 || ctx.activeTeam === 2 || (ctx.timer && ctx.timer.running));
+      return !!(ctx.roundUnlocked || (ctx.timer && ctx.timer.running));
     }
 
     function isInputUnlocked(s) {
@@ -3193,11 +3112,15 @@
     }
 
     function sbHeaders(extra) {
+      var key = String(dbConfig.sbKey || "").trim();
       var h = {
-        "apikey": dbConfig.sbKey,
-        "Authorization": "Bearer " + dbConfig.sbKey,
+        "apikey": key,
         "Content-Type": "application/json"
       };
+      // Nur klassische JWT-Keys (eyJ...) als Bearer-Token senden; neue sb_publishable_-Keys gehören nur in den apikey-Header
+      if (key && /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key)) {
+        h["Authorization"] = "Bearer " + key;
+      }
       if (extra) {
         for (var k in extra) {
           if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
@@ -3283,7 +3206,24 @@
       }).then(function (res) {
         if (res.ok) return { ok: true, msg: "Live verbunden & Tabelle beschreibbar" };
         return res.text().then(function (txt) {
-          return { ok: false, msg: "Fehler " + res.status + " (" + (txt || "Zugriff prüfen").slice(0, 90) + ")" };
+          var parsedMsg = txt || "Zugriff prüfen";
+          var code = "";
+          try {
+            var j = JSON.parse(txt);
+            if (j && j.code) code = String(j.code);
+            if (j && j.message) parsedMsg = String(j.message);
+          } catch (e) {}
+
+          if (res.status === 404 && (code === "PGRST125" || /invalid path/i.test(parsedMsg))) {
+            return { ok: false, msg: "Fehler 404 (Ungültiger Pfad): Bitte nur https://DEIN-PROJEKT.supabase.co ohne /rest/v1 verwenden." };
+          }
+          if (res.status === 404 && (code === "PGRST205" || code === "42P01" || /could not find the table|does not exist/i.test(parsedMsg))) {
+            return { ok: false, msg: "Fehler 404: Tabelle '" + SB_TABLE + "' nicht gefunden (in Supabase SQL Editor 'notify pgrst, \\'reload schema\\';' ausführen)." };
+          }
+          if (res.status === 401 || res.status === 403) {
+            return { ok: false, msg: "Fehler " + res.status + ": Key oder Tabellenrechte ungültig (" + parsedMsg.slice(0, 110) + ")" };
+          }
+          return { ok: false, msg: "Fehler " + res.status + " (" + (code ? code + ": " : "") + parsedMsg.slice(0, 120) + ")" };
         });
       }).catch(function (err) {
         return { ok: false, msg: "Netzwerkfehler (" + (err && err.message ? err.message : "URL prüfen") + ")" };
@@ -3404,6 +3344,11 @@
     }
 
     function startBuzzer(teamNum, seconds) {
+      var rcCheck = getRoundContext(state);
+      if (rcCheck.ctx.faceoffPhase === "counter" && rcCheck.ctx.activeTeam && teamNum !== rcCheck.ctx.activeTeam) {
+        showToast("Im Konter-Duell ist jetzt " + teamName(rcCheck.ctx.activeTeam) + " dran (oder 'Konter überspringen').");
+        return;
+      }
       commit(function (s) {
         if (!isTutorialDemoActive(s)) s.scene = "game";
         var rc = getRoundContext(s);
@@ -3430,6 +3375,11 @@
     }
 
     function selectTeamByRegie(teamNum) {
+      var rcCheck = getRoundContext(state);
+      if (rcCheck.ctx.faceoffPhase === "counter" && rcCheck.ctx.activeTeam && teamNum !== rcCheck.ctx.activeTeam) {
+        showToast("Im Konter-Duell ist jetzt " + teamName(rcCheck.ctx.activeTeam) + " dran (oder 'Konter überspringen').");
+        return;
+      }
       commit(function (s) {
         if (!isTutorialDemoActive(s)) s.scene = "game";
         var rc = getRoundContext(s);
@@ -3440,8 +3390,6 @@
           ctx.faceoffFirstPoints = -1;
         } else if (ctx.faceoffPhase === "first" && (ctx.revealed || []).length === 0) {
           ctx.faceoffFirstTeam = teamNum;
-        } else if (ctx.faceoffPhase === "counter" && teamNum !== ctx.activeTeam) {
-          ctx.faceoffPhase = "playing";
         }
         ctx.activeTeam = teamNum;
         ctx.roundUnlocked = true;
@@ -3460,6 +3408,7 @@
           var targetTeam = ctx.faceoffFirstTeam || ctx.activeTeam || 1;
           ctx.faceoffPhase = "playing";
           ctx.activeTeam = targetTeam;
+          ctx.roundUnlocked = true;
           ctx.strikes = 0;
           ctx.timer.running = false;
           ctx.timer.expired = false;
@@ -3467,6 +3416,7 @@
           s.fx = { type: "team_switch", team: targetTeam, ts: Date.now() };
         } else if (ctx.faceoffPhase === "first") {
           ctx.faceoffPhase = "playing";
+          ctx.roundUnlocked = true;
         }
       });
     }
@@ -3503,7 +3453,7 @@
           ctx.faceoffFirstPoints = -1;
           ctx.faceoffPhase = "counter";
           ctx.activeTeam = counterT;
-          ctx.roundUnlocked = true;
+          ctx.roundUnlocked = false;
           ctx.strikes = 0;
           s.fx = { type: "team_switch", team: counterT, ts: Date.now() };
           return;
@@ -3610,6 +3560,7 @@
             ctx.faceoffFirstPoints = hitPts;
             ctx.faceoffPhase = "counter";
             ctx.activeTeam = counterTeam;
+            ctx.roundUnlocked = false;
             ctx.strikes = 0;
             s.fx = { type: "reveal_and_switch", team: counterTeam, ts: Date.now() };
           }
@@ -3625,6 +3576,7 @@
 
           ctx.faceoffPhase = "playing";
           ctx.activeTeam = roundOwner;
+          ctx.roundUnlocked = true;
           ctx.strikes = 0;
 
           if (ctx.revealed.length >= rc.answers.length) {
@@ -3680,7 +3632,7 @@
           return;
         }
 
-        // Fehler während des Buzzer-Eröffnungsversuchs -> Gegenteam darf kontern
+        // Fehler während des Buzzer-Eröffnungsversuchs -> Gegenteam darf kontern (erst nach Freigabe)
         if (ctx.faceoffPhase === "first") {
           var firstT = ctx.faceoffFirstTeam || ctx.activeTeam || 1;
           var nextT = otherTeam(firstT);
@@ -3688,6 +3640,7 @@
           ctx.faceoffFirstPoints = -1;
           ctx.faceoffPhase = "counter";
           ctx.activeTeam = nextT;
+          ctx.roundUnlocked = false;
           ctx.strikes = 0;
           s.fx = { type: "faceoff_miss_switch", nextTeam: nextT, ts: Date.now() };
           return;
@@ -3699,6 +3652,7 @@
             var winT = ctx.faceoffFirstTeam || otherTeam(ctx.activeTeam || 1);
             ctx.faceoffPhase = "playing";
             ctx.activeTeam = winT;
+            ctx.roundUnlocked = true;
             ctx.strikes = 0;
             s.fx = { type: "faceoff_miss_switch", nextTeam: winT, ts: Date.now() };
           } else {
@@ -3936,9 +3890,6 @@
           for (var d = 0; d < TUTORIAL_SLIDES.length; d++) {
             var dot = document.createElement("div");
             dot.className = "b-tut-dot";
-            (function (idx) {
-              dot.addEventListener("click", function () { setTutorialStep(idx); });
-            })(d);
             dotsEl.appendChild(dot);
           }
         }
@@ -3949,16 +3900,6 @@
 
       var stepLbl = document.getElementById("bTutStepLbl");
       if (stepLbl) stepLbl.textContent = "Schritt " + (step + 1) + " / " + TUTORIAL_SLIDES.length;
-
-      var prevBtn = document.getElementById("bTutPrevBtn");
-      var nextBtn = document.getElementById("bTutNextBtn");
-      var demoControls = document.getElementById("bTutDemoControls");
-
-      if (prevBtn) prevBtn.disabled = step <= 0;
-      if (nextBtn) nextBtn.textContent = (step >= TUTORIAL_SLIDES.length - 1) ? "Zum echten Quiz" : "Weiter";
-
-      var isDemo = (slide.kind === "demo");
-      if (demoControls) demoControls.classList.toggle("hidden", !isDemo);
 
       var stage = document.getElementById("bTutStage");
       if (!stage) return;
@@ -3991,7 +3932,6 @@
           demoWrap.innerHTML =
             '<div class="b-tut-demo-head">' +
               '<span class="b-tut-demo-pill">Übungsrunde · Zählt nicht zum echten Spiel</span>' +
-              '<span id="bTutDemoHint" class="b-tut-demo-note">Starte Buzzer Blau oder Rot (10s), dann Antworten aufdecken oder Fehler testen</span>' +
             '</div>' +
             '<div class="b-tut-scoreboard">' +
               '<div id="bTutTeamBlueCard" class="b-team-card blue">' +
@@ -4048,9 +3988,6 @@
                   '</div>' +
                 '</div>' +
               '</div>';
-            (function (aIdx) {
-              slot.addEventListener("click", function () { revealAnswer(aIdx); });
-            })(k);
             board.appendChild(slot);
             bTutSlotStates.push("hidden");
           }
@@ -4083,25 +4020,6 @@
             qEl.classList.add("just-shown");
           }
           bLastTutQRevealed = !!tut.questionRevealed;
-        }
-
-        var hintEl = document.getElementById("bTutDemoHint");
-        if (hintEl) {
-          if (tut.roundAwarded) {
-            hintEl.textContent = "Übungsrunde abgeschlossen - klicke auf „Runde neu“ oder „Weiter“";
-          } else if (tut.stealMode) {
-            hintEl.textContent = "Abstauben aktiv: " + teamName(tut.activeTeam) + " hat 1 Versuch um " + tut.stealPot + " Pkt";
-          } else if (tut.faceoffPhase === "counter") {
-            hintEl.textContent = tut.faceoffFirstPoints >= 0
-              ? ("Konter-Duell: " + teamName(tut.activeTeam) + " muss über " + tut.faceoffFirstPoints + " Pkt treffen, um die Runde zu übernehmen")
-              : ("Konter-Duell: " + teamName(tut.activeTeam) + " übernimmt die Runde mit jedem Treffer");
-          } else if (tut.faceoffPhase === "first") {
-            hintEl.textContent = teamName(tut.activeTeam) + " eröffnet - unter dem höchsten Wert darf das andere Team kontern";
-          } else if (tut.activeTeam === 1 || tut.activeTeam === 2) {
-            hintEl.textContent = teamName(tut.activeTeam) + " ist am Zug - Antworten anklicken oder Fehler +1 (X) testen";
-          } else {
-            hintEl.textContent = "Drücke Buzzer Blau oder Rot (10s), um die Übungsrunde zu starten";
-          }
         }
 
         var tFill = document.getElementById("bTutTimerFill");
@@ -4170,9 +4088,6 @@
             statusTag.className = "b-status-tag";
           }
         }
-
-        var demoStrikeBtn = document.getElementById("bTutDemoStrikeBtn");
-        if (demoStrikeBtn) demoStrikeBtn.disabled = !isContextUnlocked(tut);
       }
     }
 
@@ -4189,11 +4104,6 @@
         renderBeamerTutorial();
       } else {
         bRenderedTutStep = -1;
-      }
-
-      var tutHoverBtn = document.getElementById("bTutBtn");
-      if (tutHoverBtn && state.scene !== "welcome") {
-        tutHoverBtn.classList.remove("visible");
       }
 
       var activeBgTeam = 0;
@@ -4348,76 +4258,16 @@
 
     function mountBeamer() {
       var view = document.getElementById("view-beamer");
-      var fsBtn = document.getElementById("bFsBtn");
-      var tutBtn = document.getElementById("bTutBtn");
 
-      view.addEventListener("dblclick", function (ev) {
-        if (ev.target && ev.target.closest && ev.target.closest("button, .b-slot, .b-tut-dot")) return;
+      // Reine Projektions-Ansicht: nur lautloses Vollbild per Doppelklick oder Taste F
+      view.addEventListener("dblclick", function () {
         toggleBeamerFullscreen();
       });
-
-      view.addEventListener("mousemove", function () {
-        if (!document.fullscreenElement) {
-          fsBtn.classList.add("visible");
-        } else {
-          fsBtn.classList.remove("visible");
-        }
-        if (state.scene === "welcome") {
-          tutBtn.classList.add("visible");
-        } else {
-          tutBtn.classList.remove("visible");
-        }
-        clearTimeout(bHoverTimer);
-        bHoverTimer = setTimeout(function () {
-          fsBtn.classList.remove("visible");
-          tutBtn.classList.remove("visible");
-        }, 2400);
-      });
-
-      document.addEventListener("fullscreenchange", function () {
-        if (document.fullscreenElement) fsBtn.classList.remove("visible");
-      });
-
-      fsBtn.addEventListener("click", toggleBeamerFullscreen);
-      tutBtn.addEventListener("click", function () { setTutorialStep(0); });
-
-      document.getElementById("bTutPrevBtn").addEventListener("click", function () {
-        var tut = ensureTutorialState(state);
-        if (tut.step > 0) setTutorialStep(tut.step - 1);
-      });
-
-      document.getElementById("bTutNextBtn").addEventListener("click", function () {
-        var tut = ensureTutorialState(state);
-        if (tut.step >= TUTORIAL_SLIDES.length - 1) finishTutorialToGame();
-        else setTutorialStep(tut.step + 1);
-      });
-
-      document.getElementById("bTutBuzzBlueBtn").addEventListener("click", function () { startBuzzer(1, 10); });
-      document.getElementById("bTutBuzzRedBtn").addEventListener("click", function () { startBuzzer(2, 10); });
-      document.getElementById("bTutDemoStrikeBtn").addEventListener("click", addStrike);
-      document.getElementById("bTutDemoRevealAllBtn").addEventListener("click", revealRemainingAnswersOnly);
-      document.getElementById("bTutDemoResetRoundBtn").addEventListener("click", resetCurrentRound);
 
       document.addEventListener("keydown", function (ev) {
         if (currentView !== "beamer") return;
         if (ev.key === "f" || ev.key === "F") {
           toggleBeamerFullscreen();
-        } else if ((ev.key === "t" || ev.key === "T") && state.scene === "welcome") {
-          setTutorialStep(0);
-        } else if (state.scene === "tutorial") {
-          var tut = ensureTutorialState(state);
-          if (ev.key === "ArrowRight") {
-            ev.preventDefault();
-            if (tut.step >= TUTORIAL_SLIDES.length - 1) finishTutorialToGame();
-            else setTutorialStep(tut.step + 1);
-          } else if (ev.key === "ArrowLeft") {
-            ev.preventDefault();
-            if (tut.step > 0) setTutorialStep(tut.step - 1);
-          } else if (isTutorialDemoActive(state) && ev.key >= "1" && ev.key <= "5") {
-            revealAnswer(parseInt(ev.key, 10) - 1);
-          } else if (isTutorialDemoActive(state) && (ev.key === "x" || ev.key === "X")) {
-            addStrike();
-          }
         }
       });
     }
@@ -4459,6 +4309,11 @@
           var tLockBanner = document.getElementById("rTutLockBanner");
           if (tut.roundAwarded) {
             tLockBanner.textContent = "Übungsrunde beendet und Übungspunkte vergeben. Klicke unten auf „Diese Übungsrunde neu starten“ oder gehe auf „Weiter“.";
+            tLockBanner.classList.remove("hidden");
+          } else if (tut.faceoffPhase === "counter" && !tUnlocked) {
+            tLockBanner.textContent = tut.faceoffFirstPoints >= 0
+              ? ("Konter-Duell: " + teamName(tut.faceoffFirstTeam) + " hat nicht den höchsten Wert (" + tut.faceoffFirstPoints + " Pkt). Jetzt darf erst " + teamName(tut.activeTeam) + " kontern - starte rechts den Konter für " + teamName(tut.activeTeam) + ".")
+              : ("Konter-Duell: Jetzt darf " + teamName(tut.activeTeam) + " kontern - starte rechts den Konter für " + teamName(tut.activeTeam) + ".");
             tLockBanner.classList.remove("hidden");
           } else if (!tUnlocked) {
             tLockBanner.textContent = "Übungsrunde gesperrt: Starte rechts Buzzer Blau oder Buzzer Rot (10s) oder klicke auf „Regie: Team Blau / Rot ist dran“.";
@@ -4545,6 +4400,11 @@
       if (state.roundAwarded) {
         lockBanner.textContent = "Runde beendet und Punkte vergeben. Gehe links auf die nächste Frage (oder rechts auf „Diese Runde zurücksetzen“).";
         lockBanner.classList.remove("hidden");
+      } else if (state.faceoffPhase === "counter" && !gameUnlocked) {
+        lockBanner.textContent = state.faceoffFirstPoints >= 0
+          ? ("Konter-Duell: " + teamName(state.faceoffFirstTeam) + " hat nicht den höchsten Wert (" + state.faceoffFirstPoints + " Pkt). Jetzt darf erst " + teamName(state.activeTeam) + " kontern - starte rechts den Konter für " + teamName(state.activeTeam) + ".")
+          : ("Konter-Duell: Jetzt darf " + teamName(state.activeTeam) + " kontern - starte rechts den Konter für " + teamName(state.activeTeam) + ".");
+        lockBanner.classList.remove("hidden");
       } else if (!gameUnlocked) {
         lockBanner.textContent = "Antworten sind gesperrt: Starte rechts erst einen Buzzer-Timer oder klicke auf „Regie: Team Blau / Rot ist dran“.";
         lockBanner.classList.remove("hidden");
@@ -4614,6 +4474,14 @@
         document.getElementById("rTimerBig").textContent = ctx.timer.expired ? "0.0s" : ((ctx.timer.duration || 10).toFixed(1) + "s");
       }
 
+      var counterLockTeam = (ctx.faceoffPhase === "counter" && (ctx.activeTeam === 1 || ctx.activeTeam === 2)) ? ctx.activeTeam : 0;
+      document.getElementById("rBuzzBlue10Btn").disabled = (counterLockTeam === 2);
+      document.getElementById("rBuzzBlue5Btn").disabled = (counterLockTeam === 2);
+      document.getElementById("rSelectBlueBtn").disabled = (counterLockTeam === 2);
+      document.getElementById("rBuzzRed10Btn").disabled = (counterLockTeam === 1);
+      document.getElementById("rBuzzRed5Btn").disabled = (counterLockTeam === 1);
+      document.getElementById("rSelectRedBtn").disabled = (counterLockTeam === 1);
+
       var faceoffBox = document.getElementById("rFaceoffBox");
       var showFaceoff = !ctx.roundAwarded && !ctx.stealMode && (ctx.faceoffPhase === "first" || ctx.faceoffPhase === "counter");
       faceoffBox.classList.toggle("hidden", !showFaceoff);
@@ -4621,23 +4489,31 @@
         var fTitle = document.getElementById("rFaceoffTitle");
         var fSub = document.getElementById("rFaceoffSub");
         var skipBtn = document.getElementById("rSkipFaceoffBtn");
+        var counterStartRow = document.getElementById("rCounterStartRow");
+        var startCounterTimerBtn = document.getElementById("rStartCounterTimerBtn");
+        var unlockCounterBtn = document.getElementById("rUnlockCounterBtn");
+        var needsCounterUnlock = (ctx.faceoffPhase === "counter" && !isContextUnlocked(ctx));
+        counterStartRow.classList.toggle("hidden", !needsCounterUnlock);
+
         if (ctx.faceoffPhase === "first") {
           fTitle.textContent = "Eröffnung: " + teamName(ctx.activeTeam);
-          fSub.textContent = "Höchster Wert (" + getMaxAnswerPoints(rc.answers) + " Pkt) startet sofort die Runde. Bei einem niedrigeren Wert oder Fehler darf " + teamName(otherTeam(ctx.activeTeam || 1)) + " einmal kontern.";
+          fSub.textContent = "Höchster Wert (" + getMaxAnswerPoints(rc.answers) + " Pkt) startet sofort die Runde. Bei einem niedrigeren Wert oder Fehler darf erst " + teamName(otherTeam(ctx.activeTeam || 1)) + " kontern.";
           skipBtn.textContent = "Direkt ohne Konter weiterspielen";
         } else {
-          fTitle.textContent = "Konter-Versuch: " + teamName(ctx.activeTeam);
+          var cTeam = ctx.activeTeam || otherTeam(ctx.faceoffFirstTeam || 1);
+          fTitle.textContent = "Konter-Versuch: " + teamName(cTeam) + (needsCounterUnlock ? " (Gesperrt bis Freigabe)" : " (Aktiv)");
           if (ctx.faceoffFirstPoints >= 0) {
-            fSub.textContent = teamName(ctx.activeTeam) + " muss über " + ctx.faceoffFirstPoints + " Pkt treffen, um die Runde zu übernehmen. Niedriger/gleich (oder Fehler X) gibt die Runde an " + teamName(ctx.faceoffFirstTeam) + " - die Antwort bleibt im Pot!";
+            fSub.textContent = teamName(cTeam) + " muss über " + ctx.faceoffFirstPoints + " Pkt treffen, um die Runde zu übernehmen. Niedriger/gleich (oder Fehler X) gibt die Runde an " + teamName(ctx.faceoffFirstTeam) + " - die Antwort bleibt im Pot!";
           } else {
-            fSub.textContent = teamName(ctx.faceoffFirstTeam) + " hat verfehlt. Jeder Treffer gibt " + teamName(ctx.activeTeam) + " die Runde; bei Fehler (X) startet der Buzzer neu.";
+            fSub.textContent = teamName(ctx.faceoffFirstTeam) + " hat verfehlt. Jeder Treffer gibt " + teamName(cTeam) + " die Runde; bei Fehler (X) startet der Buzzer neu.";
           }
-          skipBtn.textContent = "Konter überspringen (" + teamName(ctx.faceoffFirstTeam || ctx.activeTeam) + " spielt)";
+          if (needsCounterUnlock) {
+            startCounterTimerBtn.textContent = teamName(cTeam) + " Konter (10s)";
+            startCounterTimerBtn.className = "btn " + (cTeam === 1 ? "btn-blue" : "btn-red");
+            unlockCounterBtn.textContent = teamName(cTeam) + " direkt freigeben";
+          }
+          skipBtn.textContent = "Konter überspringen (" + teamName(ctx.faceoffFirstTeam || cTeam) + " spielt)";
         }
-      }
-
-      if (!ctx.timer.running) {
-        document.getElementById("rTimerBig").textContent = ctx.timer.expired ? "0.0s" : ((ctx.timer.duration || 10).toFixed(1) + "s");
       }
 
       var decBox = document.getElementById("rDecisionBox");
@@ -4764,6 +4640,16 @@
       document.getElementById("rStopTimerBtn").addEventListener("click", stopTimer);
       document.getElementById("rDecisionYesBtn").addEventListener("click", confirmTimerAnswered);
       document.getElementById("rDecisionNoBtn").addEventListener("click", switchTeamAfterDecision);
+      document.getElementById("rStartCounterTimerBtn").addEventListener("click", function () {
+        var rc = getRoundContext(state);
+        var cTeam = rc.ctx.activeTeam || otherTeam(rc.ctx.faceoffFirstTeam || 1);
+        startBuzzer(cTeam, 10);
+      });
+      document.getElementById("rUnlockCounterBtn").addEventListener("click", function () {
+        var rc = getRoundContext(state);
+        var cTeam = rc.ctx.activeTeam || otherTeam(rc.ctx.faceoffFirstTeam || 1);
+        selectTeamByRegie(cTeam);
+      });
       document.getElementById("rSkipFaceoffBtn").addEventListener("click", skipFaceoffCounter);
 
       // Fehler, Pot & Scores
@@ -4912,20 +4798,28 @@
         var requiredIds = [
           "view-launcher", "view-beamer", "view-regie",
           "bScreenWelcome", "bScreenTutorial", "bScreenGame", "bScreenFinale",
-          "bTutDots", "bTutStage", "bTutDemoControls", "bBoard",
+          "bTutDots", "bTutStage", "bBoard",
           "bQuestionText", "bTimerFill", "bStrike1", "bStrike2", "bStrike3",
           "rQuestionList", "rTutorialPanel", "rGameMiddleWrap",
           "rActiveQText", "rToggleQuestionBtn", "rAnswerList",
-          "rDecisionBox", "rFaceoffBox", "rStealBanner", "rAddStrikeBtn", "rPotDisplay",
+          "rDecisionBox", "rFaceoffBox", "rStartCounterTimerBtn", "rUnlockCounterBtn",
+          "rStealBanner", "rAddStrikeBtn", "rPotDisplay",
           "dbModal", "linkModal", "resetConfirmModal"
         ];
         var missing = requiredIds.filter(function (id) { return !document.getElementById(id); });
         check("Alle " + requiredIds.length + " DOM-Elemente vorhanden", missing.length === 0, missing.length === 0 ? "Vollständig" : "Fehlt: " + missing.join(", "));
 
-        // 2. Alle 21 Fragen summieren exakt auf 100 Punkte
+        // 1b. Beamer hat keinerlei Buttons / Bedienelemente (reine Regie-Ausgabe)
+        var beamerButtons = document.getElementById("view-beamer").querySelectorAll("button").length;
+        check("Beamer komplett ohne Buttons / Anweisungen", beamerButtons === 0, beamerButtons === 0 ? "0 Buttons auf Beamer" : (beamerButtons + " Buttons gefunden"));
+
+        // 2. Alle 21 Fragen ergeben exakt 100 Punkte
         var badQ = [];
         for (var qIdx = 0; qIdx < QUESTIONS.length; qIdx++) {
-          var sum = QUESTIONS[qIdx].answers.reduce(function (acc, item) { return acc + item.points; }, 0);
+          var sum = 0;
+          for (var aIdx = 0; aIdx < QUESTIONS[qIdx].answers.length; aIdx++) {
+            sum += QUESTIONS[qIdx].answers[aIdx].points;
+          }
           if (sum !== 100) badQ.push("F" + QUESTIONS[qIdx].id + "=" + sum);
         }
         check("Alle 21 Fragen exakt 100 Punkte", QUESTIONS.length === 21 && badQ.length === 0, badQ.length === 0 ? "21 / 21 exakt 100" : badQ.join(", "));
@@ -5034,25 +4928,31 @@
           "Übung Rot=45, Echt=0:0"
         );
 
-        // 12. Konter-Duell: Höherer Wert reißt Runde an sich
+        // 12. Konter-Duell (Tutorial & Quiz): Platz 2 sperrt sofort für Konter des Gegenteams!
         state = createDefaultState();
-        selectQuestion(0); // Frage 1: 46, 20, 20, 7, 7
-        startBuzzer(1, 10);
-        revealAnswer(1); // Blau trifft 20 Pkt (< 46) -> Rot darf kontern
-        var counterTriggered = (state.faceoffPhase === "counter" && state.activeTeam === 2 && state.faceoffFirstPoints === 20);
-        revealAnswer(0); // Rot trifft 46 Pkt (> 20) -> Rot übernimmt die Runde
-        var counterWon = (state.faceoffPhase === "playing" && state.activeTeam === 2 && calcRevealedPot(state) === 66);
+        setTutorialStep(3); // Haustier: Hund 45, Katze 35, Hamster 12, Fisch 8
+        startBuzzer(2, 10); // Rot buzzert
+        revealAnswer(1); // Rot trifft Platz 2 (Katze = 35 < 45)
+        var lockedForBlue = (state.tutorial.faceoffPhase === "counter" && state.tutorial.activeTeam === 1 && !isInputUnlocked(state));
+        revealAnswer(0); // Versuch, direkt Platz 1 (Hund) weiterzuklicken -> MUSS gesperrt sein!
+        var stillBlocked = (state.tutorial.revealed.indexOf(0) === -1);
+        startBuzzer(2, 10); // Versuch, Rot weiterzubuzzern -> MUSS während Blaus Konter gesperrt sein!
+        var redBlockedDuringBlueCounter = (state.tutorial.activeTeam === 1 && !isInputUnlocked(state));
+        startBuzzer(1, 10); // Jetzt startet Regie Konter für Team Blau
+        revealAnswer(0); // Blau trifft Platz 1 (Hund = 45 > 35) -> Blau übernimmt die Runde!
+        var blueWonCounter = (state.tutorial.faceoffPhase === "playing" && state.tutorial.activeTeam === 1 && state.tutorial.revealed.indexOf(0) !== -1);
         check(
-          "Konter-Duell: Höherer Wert übernimmt die Runde",
-          counterTriggered && counterWon,
-          "Blau 20 -> Rot 46 -> Rot spielt (Pot 66)"
+          "Konter-Sperre (Tutorial): Rot Platz 2 sperrt bis Team Blau kontert",
+          lockedForBlue && stillBlocked && redBlockedDuringBlueCounter && blueWonCounter,
+          "Katze 35 -> gesperrt für Blau -> Hund 45 übernimmt"
         );
 
-        // 13. Konter-Duell: Niedrigerer Wert legt vor & Erstteam spielt weiter
+        // 13. Konter-Duell (Quiz): Niedrigerer Wert legt vor & Erstteam spielt weiter
         state = createDefaultState();
         selectQuestion(0); // Frage 1: 46, 20, 20, 7, 7
         startBuzzer(1, 10);
-        revealAnswer(1); // Blau trifft 20 Pkt -> Rot darf kontern
+        revealAnswer(1); // Blau trifft 20 Pkt -> gesperrt für Konter Rot
+        startBuzzer(2, 10); // Regie startet Konter Rot
         revealAnswer(3); // Rot trifft 7 Pkt (<= 20) -> Blau spielt weiter, 27 Pkt im Pot
         check(
           "Konter-Duell: Niedrigerer Wert legt Erstteam Punkte vor",
@@ -5074,6 +4974,21 @@
         var exported = buildExportedGithubHtml("https://demo.supabase.co", "sb_test_key", "test-raum");
         var exportOk = exported.indexOf('"https://demo.supabase.co"') !== -1 && exported.indexOf('"sb_test_key"') !== -1;
         check("Karten-Flip ohne Doppel-Drehen & GitHub-Export", card0Calm && card1Flipped && exportOk, "Flip & Export OK");
+
+        // 15. Supabase-URL-Bereinigung (/rest/v1 & Dashboard-Link) + Publishable-Key-Header
+        var u1 = normalizeSbUrl("https://abc123.supabase.co/rest/v1/");
+        var u2 = normalizeSbUrl("https://supabase.com/dashboard/project/abc123/settings/api");
+        var oldKey = dbConfig.sbKey;
+        dbConfig.sbKey = "sb_publishable_demo123";
+        var hPub = sbHeaders();
+        dbConfig.sbKey = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYW5vbiJ9.sig123";
+        var hJwt = sbHeaders();
+        dbConfig.sbKey = oldKey;
+        var sbFixOk = (u1 === "https://abc123.supabase.co") &&
+          (u2 === "https://abc123.supabase.co") &&
+          (hPub.apikey === "sb_publishable_demo123" && !hPub.Authorization) &&
+          (!!hJwt.Authorization);
+        check("Supabase URL-Bereinigung & Publishable-Key-Header", sbFixOk, "Kein /rest/v1-404 & kein Bearer-401");
       } catch (err) {
         check("Laufzeitfehler im Selbsttest", false, err && err.message ? err.message : String(err));
       } finally {
@@ -5104,6 +5019,7 @@
           sbKey: String(document.getElementById("sbKeyInput").value || "").trim(),
           room: String(document.getElementById("dbRoomInput").value || DEFAULT_ROOM).trim() || DEFAULT_ROOM
         };
+        document.getElementById("sbUrlInput").value = dbConfig.sbUrl;
         saveStoredDbConfig();
         var st = document.getElementById("dbTestStatus");
         st.textContent = "Prüfe Verbindung ...";
